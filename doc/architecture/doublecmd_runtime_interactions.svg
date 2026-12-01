@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2130" viewBox="0 0 3000 2130" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fd6"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14707c"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e67e22"/></marker></defs>
+<rect width="3000" height="2130" fill="#ffffff"/>
+<text x="40" y="56" font-size="34" font-weight="700" fill="#1f2937">Double Commander — how the parts work together at run time</text>
+<text x="40" y="90" font-size="16" fill="#374151">Bands are threads (and one extra process). Only the UI thread touches the window; the other threads hand their results back with TThread.Synchronize (blue).
+ Numbers follow two paths: opening a folder (1–6) and copying files (7–10). R: the remote control, proposed in the fork.</text>
+<rect x="24" y="120" width="2560" height="190" rx="12" fill="#f8f9fb" stroke="#e5e7eb"/>
+<text x="44" y="150" font-size="18" font-weight="700" fill="#4b5563">Outside the program</text>
+<rect x="60" y="165" width="420" height="110" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="76" y="195" font-size="20" font-weight="700" fill="#374151">User</text>
+<text x="76" y="221" font-size="15" fill="#374151">mouse, keys, drag &amp; drop,</text>
+<text x="76" y="242" font-size="15" fill="#374151">toolbar buttons, command line</text>
+<rect x="530" y="165" width="440" height="110" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="546" y="195" font-size="20" font-weight="700" fill="#374151">A second start</text>
+<text x="546" y="221" font-size="15" fill="#374151">doublecmd with paths: the running</text>
+<text x="546" y="242" font-size="15" fill="#374151">instance takes them (uUniqueInstance)</text>
+<rect x="1020" y="165" width="470" height="110" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="1036" y="195" font-size="20" font-weight="700" fill="#374151">Another program</text>
+<text x="1036" y="221" font-size="15" fill="#374151">e.g. VersariteViewer: asks and</text>
+<text x="1036" y="242" font-size="15" fill="#374151">drives Double Commander</text>
+<rect x="1540" y="165" width="470" height="110" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="1556" y="195" font-size="20" font-weight="700" fill="#374151">Plugins (DLL / .so)</text>
+<text x="1556" y="221" font-size="15" fill="#374151">WCX archives, WFX file systems,</text>
+<text x="1556" y="242" font-size="15" fill="#374151">WDX columns, WLX viewers, DSX search</text>
+<rect x="2060" y="165" width="490" height="110" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<text x="2076" y="195" font-size="20" font-weight="700" fill="#374151">Operating system</text>
+<text x="2076" y="221" font-size="15" fill="#374151">disks and folders, shell, trash,</text>
+<text x="2076" y="242" font-size="15" fill="#374151">mounts, GIO / shell namespace</text>
+<rect x="24" y="330" width="2560" height="610" rx="12" fill="#f4f7fd" stroke="#e5e7eb"/>
+<text x="44" y="360" font-size="18" font-weight="700" fill="#4b5563">UI thread (main)</text>
+<rect x="60" y="385" width="560" height="175" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="76" y="415" font-size="20" font-weight="700" fill="#a93226">TfrmMain (fMain)</text>
+<text x="76" y="441" font-size="15" fill="#374151">the window: two notebooks of tabs, toolbars,</text>
+<text x="76" y="462" font-size="15" fill="#374151">drive buttons, command line, quick view,</text>
+<text x="76" y="483" font-size="15" fill="#374151">operations panel; keys go to the hot key</text>
+<text x="76" y="504" font-size="15" fill="#374151">manager or the active file view</text>
+<text x="76" y="525" font-size="15" fill="#374151">fMain, uFileViewNotebook, uHotkeyManager</text>
+<rect x="700" y="385" width="560" height="175" rx="10" fill="#efe4f8" stroke="#8e44ad" stroke-width="2"/>
+<text x="716" y="415" font-size="20" font-weight="700" fill="#6c3483">TMainCommands (cm_…)</text>
+<text x="716" y="441" font-size="15" fill="#374151">every action is a command: from keys,</text>
+<text x="716" y="462" font-size="15" fill="#374151">toolbar, menus, Lua, the command line and</text>
+<text x="716" y="483" font-size="15" fill="#374151">the remote control; uFormCommands runs them</text>
+<text x="716" y="504" font-size="15" fill="#374151">by name, with parameters</text>
+<text x="716" y="525" font-size="15" fill="#374151">uMainCommands, uFormCommands</text>
+<rect x="1340" y="385" width="560" height="175" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="1356" y="415" font-size="20" font-weight="700" fill="#a93226">Forms</text>
+<text x="1356" y="441" font-size="15" fill="#374151">viewer (F3), editor (F4), differ,</text>
+<text x="1356" y="462" font-size="15" fill="#374151">find files, options, multi-rename,</text>
+<text x="1356" y="483" font-size="15" fill="#374151">copy / move / pack dialogs, sync dirs ...</text>
+<text x="1356" y="504" font-size="15" fill="#374151">started through uShowForm</text>
+<text x="1356" y="525" font-size="15" fill="#374151">fViewer, fEditor, fDiffer, fFindDlg, frames\</text>
+<rect x="1980" y="385" width="570" height="175" rx="10" fill="#fff1db" stroke="#e67e22" stroke-width="2"/>
+<text x="1996" y="415" font-size="20" font-weight="700" fill="#b9600c">Remote control (TRemoteServer)</text>
+<text x="1996" y="441" font-size="15" fill="#374151">named pipe (Windows) / Unix socket (Linux),</text>
+<text x="1996" y="462" font-size="15" fill="#374151">read on a 10 ms timer; programs listed in</text>
+<text x="1996" y="483" font-size="15" fill="#374151">remoteallow.txt only; GET / SET / CMD,</text>
+<text x="1996" y="504" font-size="15" fill="#374151">events: folder, cursor, panels, window</text>
+<text x="1996" y="525" font-size="15" fill="#374151">uRemoteControl</text>
+<rect x="2476" y="372" width="64" height="24" rx="12" fill="#f39c12"/>
+<text x="2508" y="389" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">FORK</text>
+<rect x="60" y="650" width="560" height="230" rx="10" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="76" y="680" font-size="20" font-weight="700" fill="#14707c">TFileView (one per tab)</text>
+<text x="76" y="706" font-size="15" fill="#374151">columns, brief or thumbnails view of one</text>
+<text x="76" y="727" font-size="15" fill="#374151">folder of its file source; history, selection,</text>
+<text x="76" y="748" font-size="15" fill="#374151">quick search, sorting, file properties;</text>
+<text x="76" y="769" font-size="15" fill="#374151">owns a worker thread (below) and a watch</text>
+<text x="76" y="790" font-size="15" fill="#374151">on the shown folder</text>
+<text x="76" y="811" font-size="15" fill="#374151">uFileView, uColumnsFileView, uThumbFileView</text>
+<rect x="700" y="650" width="560" height="230" rx="10" fill="#fdf6d8" stroke="#c9a227" stroke-width="2"/>
+<text x="716" y="680" font-size="20" font-weight="700" fill="#8f7214">Settings</text>
+<text x="716" y="706" font-size="15" fill="#374151">uGlobs: doublecmd.xml (options), session.ini</text>
+<text x="716" y="727" font-size="15" fill="#374151">(window and dialog sizes), shortcuts.scf,</text>
+<text x="716" y="748" font-size="15" fill="#374151">colors.json, tabs, hot dirs, favourite tabs,</text>
+<text x="716" y="769" font-size="15" fill="#374151">search templates; uLng: the language;</text>
+<text x="716" y="790" font-size="15" fill="#374151">read at start, saved on exit</text>
+<text x="716" y="811" font-size="15" fill="#374151">uGlobs, uGlobsPaths, uLng, uHotDir</text>
+<rect x="1340" y="650" width="560" height="230" rx="10" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="1356" y="680" font-size="20" font-weight="700" fill="#2d4787">Progress and questions</text>
+<text x="1356" y="706" font-size="15" fill="#374151">fFileOpDlg and the operations panel show</text>
+<text x="1356" y="727" font-size="15" fill="#374151">running operations; TFileSourceOperationUI</text>
+<text x="1356" y="748" font-size="15" fill="#374151">asks the user (overwrite? retry? skip?)</text>
+<text x="1356" y="769" font-size="15" fill="#374151">for the operation threads</text>
+<text x="1356" y="790" font-size="15" fill="#374151">fFileOpDlg, uOperationsPanel,</text>
+<text x="1356" y="811" font-size="15" fill="#374151">uFileSourceOperationMessageBoxesUI</text>
+<rect x="1980" y="650" width="570" height="230" rx="10" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="1996" y="680" font-size="20" font-weight="700" fill="#374151">Instance and platform services</text>
+<text x="1996" y="706" font-size="15" fill="#374151">uUniqueInstance: listens for a second start;</text>
+<text x="1996" y="727" font-size="15" fill="#374151">uOSUtils / uOSForms: shell context menu,</text>
+<text x="1996" y="748" font-size="15" fill="#374151">clipboard, drag &amp; drop, trash, open with;</text>
+<text x="1996" y="769" font-size="15" fill="#374151">icons from uPixMapManager</text>
+<text x="1996" y="790" font-size="15" fill="#374151">platform\, platform\win, platform\unix</text>
+<rect x="24" y="960" width="2560" height="240" rx="12" fill="#f2fafb" stroke="#e5e7eb"/>
+<text x="44" y="990" font-size="18" font-weight="700" fill="#4b5563">File view worker threads (one TFunctionThread per file view)</text>
+<rect x="60" y="1005" width="760" height="160" rx="10" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="76" y="1035" font-size="20" font-weight="700" fill="#14707c">TFileListBuilder</text>
+<text x="76" y="1061" font-size="15" fill="#374151">runs the file source&#x27;s list operation for the folder,</text>
+<text x="76" y="1082" font-size="15" fill="#374151">filters (hidden, quick filter) and sorts the files,</text>
+<text x="76" y="1103" font-size="15" fill="#374151">hands the new list to the view (Synchronize)</text>
+<text x="76" y="1124" font-size="15" fill="#374151">uFileViewWorker</text>
+<rect x="880" y="1005" width="760" height="160" rx="10" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="896" y="1035" font-size="20" font-weight="700" fill="#14707c">TFilePropertiesRetriever</text>
+<text x="896" y="1061" font-size="15" fill="#374151">fills in what is slow to get, file by file:</text>
+<text x="896" y="1082" font-size="15" fill="#374151">icons, WDX plugin columns, thumbnails, then</text>
+<text x="896" y="1103" font-size="15" fill="#374151">updates those rows (Synchronize)</text>
+<text x="896" y="1124" font-size="15" fill="#374151">uFileViewWorker, uThumbnails, uWdxModule</text>
+<rect x="1700" y="1005" width="850" height="160" rx="10" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="1716" y="1035" font-size="20" font-weight="700" fill="#14707c">TCalculateSpaceWorker</text>
+<text x="1716" y="1061" font-size="15" fill="#374151">folder sizes on request (space bar, &quot;calculate</text>
+<text x="1716" y="1082" font-size="15" fill="#374151">occupied space&quot;), shown in the size column</text>
+<text x="1716" y="1103" font-size="15" fill="#374151">uFileViewWorker</text>
+<rect x="24" y="1220" width="2560" height="270" rx="12" fill="#f3faf5" stroke="#e5e7eb"/>
+<text x="44" y="1250" font-size="18" font-weight="700" fill="#4b5563">File sources (objects, used from the UI and the worker threads)</text>
+<rect x="60" y="1265" width="1580" height="195" rx="10" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="76" y="1295" font-size="20" font-weight="700" fill="#226b43">TFileSource: what a tab shows</text>
+<text x="76" y="1321" font-size="15" fill="#374151">file system · WCX archive · MultiArc archive (external packer) · WFX plugin file system ·</text>
+<text x="76" y="1342" font-size="15" fill="#374151">GIO / shell folders / network · search result · stash · multi-list · virtual file system list.</text>
+<text x="76" y="1363" font-size="15" fill="#374151">Each one makes its own operations: list, copy in / out, move, delete, wipe, create folder, pack,</text>
+<text x="76" y="1384" font-size="15" fill="#374151">test, checksum, set properties, split / combine, execute. TFileSourceManager keeps them shared.</text>
+<text x="76" y="1405" font-size="15" fill="#374151">filesources\, uFileSource, uFileSourceManager, filesources\filesystem, wcxarchive, wfxplugin ...</text>
+<rect x="1700" y="1265" width="850" height="195" rx="10" fill="#fdeee0" stroke="#d9822b" stroke-width="2"/>
+<text x="1716" y="1295" font-size="20" font-weight="700" fill="#a85f17">Plugin modules</text>
+<text x="1716" y="1321" font-size="15" fill="#374151">TWcxModule, TWfxModule, TWdxModule, TWlxModule,</text>
+<text x="1716" y="1342" font-size="15" fill="#374151">TDsxModule: load the plugin libraries and call</text>
+<text x="1716" y="1363" font-size="15" fill="#374151">their functions; built-in WDX for EXIF, Office</text>
+<text x="1716" y="1384" font-size="15" fill="#374151">and ODF; Lua scripts as WDX</text>
+<text x="1716" y="1405" font-size="15" fill="#374151">uWcxModule, uWfxModule, uWdxModule, uWlxModule</text>
+<rect x="24" y="1510" width="2560" height="260" rx="12" fill="#f4f6fc" stroke="#e5e7eb"/>
+<text x="44" y="1540" font-size="18" font-weight="700" fill="#4b5563">Operation threads, and the elevated worker (a separate process)</text>
+<rect x="60" y="1555" width="700" height="175" rx="10" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="76" y="1585" font-size="20" font-weight="700" fill="#2d4787">TOperationsManager</text>
+<text x="76" y="1611" font-size="15" fill="#374151">the queue of operations: start, pause, put</text>
+<text x="76" y="1632" font-size="15" fill="#374151">in a queue, cancel; one thread per operation;</text>
+<text x="76" y="1653" font-size="15" fill="#374151">reports them to the operations panel</text>
+<text x="76" y="1674" font-size="15" fill="#374151">uOperationsManager</text>
+<rect x="820" y="1555" width="820" height="175" rx="10" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="836" y="1585" font-size="20" font-weight="700" fill="#2d4787">TOperationThread + TFileSourceOperation</text>
+<text x="836" y="1611" font-size="15" fill="#374151">runs one operation (copy, move, delete, pack,</text>
+<text x="836" y="1632" font-size="15" fill="#374151">extract ...) of a file source; progress and questions</text>
+<text x="836" y="1653" font-size="15" fill="#374151">go to the UI thread through TFileSourceOperationUI</text>
+<text x="836" y="1674" font-size="15" fill="#374151">uOperationThread, uFileSourceOperation, filesystem\</text>
+<rect x="1700" y="1555" width="850" height="175" rx="10" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="1716" y="1585" font-size="20" font-weight="700" fill="#2d4787">Elevated worker process</text>
+<text x="1716" y="1611" font-size="15" fill="#374151">when access is denied, the file call is done by</text>
+<text x="1716" y="1632" font-size="15" fill="#374151">doublecmd --service started with admin rights (UAC /</text>
+<text x="1716" y="1653" font-size="15" fill="#374151">su); calls go over a pipe / local socket</text>
+<text x="1716" y="1674" font-size="15" fill="#374151">rpc\: uAdministrator, uElevation, uService, uWorker</text>
+<rect x="24" y="1790" width="2560" height="300" rx="12" fill="#f8f8f6" stroke="#e5e7eb"/>
+<text x="44" y="1820" font-size="18" font-weight="700" fill="#4b5563">Other threads</text>
+<rect x="60" y="1835" width="460" height="220" rx="10" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="76" y="1865" font-size="20" font-weight="700" fill="#14707c">Search (TFindThread)</text>
+<text x="76" y="1891" font-size="15" fill="#374151">finds files by name, date, size,</text>
+<text x="76" y="1912" font-size="15" fill="#374151">content, plugin fields; results go</text>
+<text x="76" y="1933" font-size="15" fill="#374151">to fFindDlg and can be a panel</text>
+<text x="76" y="1954" font-size="15" fill="#374151">(search result file source)</text>
+<text x="76" y="1975" font-size="15" fill="#374151">uFindThread, uFindFiles</text>
+<rect x="560" y="1835" width="460" height="220" rx="10" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="576" y="1865" font-size="20" font-weight="700" fill="#374151">Folder watcher</text>
+<text x="576" y="1891" font-size="15" fill="#374151">TFileSystemWatcher (inotify,</text>
+<text x="576" y="1912" font-size="15" fill="#374151">ReadDirectoryChanges, kqueue)</text>
+<text x="576" y="1933" font-size="15" fill="#374151">reports changes in the shown folders</text>
+<text x="576" y="1954" font-size="15" fill="#374151">→ the views reload</text>
+<text x="576" y="1975" font-size="15" fill="#374151">uFileSystemWatcher</text>
+<rect x="1060" y="1835" width="460" height="220" rx="10" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="1076" y="1865" font-size="20" font-weight="700" fill="#374151">Drive watcher</text>
+<text x="1076" y="1891" font-size="15" fill="#374151">drives and media added or</text>
+<text x="1076" y="1912" font-size="15" fill="#374151">removed → the drive buttons;</text>
+<text x="1076" y="1933" font-size="15" fill="#374151">hot dirs check their drives</text>
+<text x="1076" y="1954" font-size="15" fill="#374151">(TCheckDrivePresenceThread)</text>
+<text x="1076" y="1975" font-size="15" fill="#374151">uDriveWatcher, uHotDir</text>
+<rect x="1560" y="1835" width="460" height="220" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="1576" y="1865" font-size="20" font-weight="700" fill="#a93226">Viewer and tool threads</text>
+<text x="1576" y="1891" font-size="15" fill="#374151">viewer thumbnails (TThumbThread),</text>
+<text x="1576" y="1912" font-size="15" fill="#374151">binary compare (TBinaryCompare),</text>
+<text x="1576" y="1933" font-size="15" fill="#374151">waiting for an external editor to</text>
+<text x="1576" y="1954" font-size="15" fill="#374151">close, then pack back the file</text>
+<text x="1576" y="1975" font-size="15" fill="#374151">fViewer, uBinaryDiffViewer, uShowForm</text>
+<rect x="2060" y="1835" width="490" height="220" rx="10" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="2076" y="1865" font-size="20" font-weight="700" fill="#374151">Messages to the UI</text>
+<text x="2076" y="1891" font-size="15" fill="#374151">TGuiMessageQueueThread: calls</text>
+<text x="2076" y="1912" font-size="15" fill="#374151">from threads queued for the UI</text>
+<text x="2076" y="1933" font-size="15" fill="#374151">thread; platform threads (network</text>
+<text x="2076" y="1954" font-size="15" fill="#374151">on Windows, polling on Unix)</text>
+<text x="2076" y="1975" font-size="15" fill="#374151">uGuiMessageQueue, platform\</text>
+<path d="M270,275 L270,385" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<circle cx="290" cy="330" r="14" fill="#374151"/>
+<text x="290" y="335" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+<path d="M620,450 L700,450" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="630" y="440" font-size="14" fill="#374151" font-weight="600">cm_…</text>
+<path d="M1260,450 L1340,450" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="1272" y="440" font-size="14" fill="#374151" font-weight="600">show</text>
+<path d="M750,275 L750,330 L1940,330 L1940,720 L1980,720" fill="none" stroke="#14707c" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#a3)"/>
+<text x="1948" y="700" font-size="14" fill="#14707c" font-weight="600">paths</text>
+<path d="M1255,275 L1255,315 L2265,315 L2265,385" fill="none" stroke="#e67e22" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5)" marker-start="url(#a5)"/>
+<text x="1700" y="307" font-size="14" fill="#e67e22" font-weight="600">line in / answer out</text>
+<circle cx="2240" cy="350" r="14" fill="#e67e22"/>
+<text x="2240" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R</text>
+<path d="M2050,560 L2050,590 L1180,590 L1180,560" fill="none" stroke="#e67e22" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5)"/>
+<text x="1560" y="582" font-size="14" fill="#e67e22" font-weight="600">CMD: run a cm_ command</text>
+<path d="M2100,560 L2100,620 L340,620 L340,650" fill="none" stroke="#e67e22" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5)"/>
+<text x="1500" y="612" font-size="14" fill="#e67e22" font-weight="600">SET: folder, cursor; GET: what the view shows</text>
+<path d="M200,560 L200,650" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<path d="M200,880 L200,1005" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="212" y="945" font-size="14" fill="#374151" font-weight="600">load folder</text>
+<circle cx="180" cy="945" r="14" fill="#374151"/>
+<text x="180" y="950" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+<path d="M440,1165 L440,1265" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="452" y="1198" font-size="14" fill="#374151" font-weight="600">list operation</text>
+<circle cx="420" cy="1198" r="14" fill="#374151"/>
+<text x="420" y="1203" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
+<path d="M560,1005 L560,880" fill="none" stroke="#2f6fd6" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a2)"/>
+<text x="572" y="962" font-size="14" fill="#2f6fd6" font-weight="600">list (Synchronize)</text>
+<circle cx="540" cy="945" r="14" fill="#2f6fd6"/>
+<text x="540" y="950" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+<path d="M1100,1005 L1100,925 L600,925 L600,880" fill="none" stroke="#2f6fd6" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a2)"/>
+<text x="860" y="917" font-size="14" fill="#2f6fd6" font-weight="600">icons, columns, thumbnails</text>
+<circle cx="1120" cy="965" r="14" fill="#2f6fd6"/>
+<text x="1120" y="970" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
+<path d="M1500,1165 L1500,1215 L1900,1215 L1900,1265" fill="none" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<text x="1700" y="1207" font-size="14" fill="#9ca3af" font-weight="600">WDX</text>
+<path d="M1640,1380 L1700,1380" fill="none" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<path d="M2550,1330 L2575,1330 L2575,290 L1900,290 L1900,275" fill="none" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<text x="2470" y="1250" font-size="14" fill="#9ca3af" font-weight="600">load, call</text>
+<path d="M1600,1265 L1600,1220 L1660,1220 L1660,945 L2600,945 L2600,260 L2550,260" fill="none" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<path d="M790,1835 L790,1803 L46,1803 L46,945 L110,945 L110,880" fill="none" stroke="#2f6fd6" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a2)"/>
+<text x="806" y="1826" font-size="14" font-weight="600" fill="#2f6fd6">changes → reload</text>
+<circle cx="770" cy="1820" r="14" fill="#2f6fd6"/>
+<text x="770" y="1825" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text>
+<path d="M880,560 L880,597 L34,597 L34,1600 L60,1600" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="720" y="590" font-size="14" fill="#374151" font-weight="600">F5: copy operation</text>
+<circle cx="34" cy="1470" r="14" fill="#374151"/>
+<text x="34" y="1475" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">7</text>
+<path d="M760,1640 L820,1640" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="768" y="1630" font-size="14" fill="#374151" font-weight="600">start</text>
+<circle cx="790" cy="1665" r="14" fill="#374151"/>
+<text x="790" y="1670" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">8</text>
+<path d="M1230,1555 L1230,1460" fill="none" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="1242" y="1505" font-size="14" fill="#374151" font-weight="600">Execute</text>
+<path d="M1560,1555 L1560,1495 L1670,1495 L1670,880" fill="none" stroke="#2f6fd6" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a2)"/>
+<text x="1420" y="1540" font-size="14" fill="#2f6fd6" font-weight="600">progress, questions</text>
+<circle cx="1670" cy="1200" r="14" fill="#2f6fd6"/>
+<text x="1670" y="1205" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">9</text>
+<path d="M1640,1690 L1700,1690" fill="none" stroke="#14707c" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#a3)"/>
+<circle cx="1670" cy="1720" r="14" fill="#14707c"/>
+<text x="1670" y="1725" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">10</text>
+<text x="1648" y="1680" font-size="13" fill="#14707c" font-weight="600">denied</text>
+<path d="M980,560 L980,650" fill="none" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<rect x="2620" y="120" width="356" height="1970" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="2640" y="160" font-size="18" fill="#1f2937" font-weight="700">Opening a folder</text>
+<circle cx="2654" cy="189" r="14" fill="#374151"/>
+<text x="2654" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+<text x="2678" y="194" font-size="14" fill="#374151">A key or click reaches TfrmMain;</text>
+<text x="2678" y="213" font-size="14" fill="#374151">the hot key manager turns it into</text>
+<text x="2678" y="232" font-size="14" fill="#374151">a cm_ command or the file view</text>
+<text x="2678" y="251" font-size="14" fill="#374151">handles it.</text>
+<circle cx="2654" cy="275" r="14" fill="#374151"/>
+<text x="2654" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+<text x="2678" y="280" font-size="14" fill="#374151">The file view starts a</text>
+<text x="2678" y="299" font-size="14" fill="#374151">TFileListBuilder on its worker</text>
+<text x="2678" y="318" font-size="14" fill="#374151">thread.</text>
+<circle cx="2654" cy="342" r="14" fill="#374151"/>
+<text x="2654" y="347" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
+<text x="2678" y="347" font-size="14" fill="#374151">The builder runs the list operation</text>
+<text x="2678" y="366" font-size="14" fill="#374151">of the tab&#x27;s file source (disk,</text>
+<text x="2678" y="385" font-size="14" fill="#374151">archive, plugin file system ...),</text>
+<text x="2678" y="404" font-size="14" fill="#374151">then filters and sorts.</text>
+<circle cx="2654" cy="428" r="14" fill="#2f6fd6"/>
+<text x="2654" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+<text x="2678" y="433" font-size="14" fill="#374151">The list goes to the view with</text>
+<text x="2678" y="452" font-size="14" fill="#374151">TThread.Synchronize; the view</text>
+<text x="2678" y="471" font-size="14" fill="#374151">shows it.</text>
+<circle cx="2654" cy="495" r="14" fill="#2f6fd6"/>
+<text x="2654" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
+<text x="2678" y="500" font-size="14" fill="#374151">TFilePropertiesRetriever fills in</text>
+<text x="2678" y="519" font-size="14" fill="#374151">icons, plugin columns and</text>
+<text x="2678" y="538" font-size="14" fill="#374151">thumbnails row by row.</text>
+<circle cx="2654" cy="562" r="14" fill="#2f6fd6"/>
+<text x="2654" y="567" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text>
+<text x="2678" y="567" font-size="14" fill="#374151">The folder watcher reports changes;</text>
+<text x="2678" y="586" font-size="14" fill="#374151">the view loads the folder again.</text>
+<text x="2640" y="631" font-size="18" fill="#1f2937" font-weight="700">Copying files (F5)</text>
+<circle cx="2654" cy="660" r="14" fill="#374151"/>
+<text x="2654" y="665" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">7</text>
+<text x="2678" y="665" font-size="14" fill="#374151">cm_Copy shows the copy dialog and</text>
+<text x="2678" y="684" font-size="14" fill="#374151">gets a copy operation from the</text>
+<text x="2678" y="703" font-size="14" fill="#374151">source and target file sources.</text>
+<circle cx="2654" cy="727" r="14" fill="#374151"/>
+<text x="2654" y="732" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">8</text>
+<text x="2678" y="732" font-size="14" fill="#374151">TOperationsManager queues it and</text>
+<text x="2678" y="751" font-size="14" fill="#374151">starts a TOperationThread.</text>
+<circle cx="2654" cy="775" r="14" fill="#2f6fd6"/>
+<text x="2654" y="780" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">9</text>
+<text x="2678" y="780" font-size="14" fill="#374151">The thread runs the operation;</text>
+<text x="2678" y="799" font-size="14" fill="#374151">progress and questions (overwrite?)</text>
+<text x="2678" y="818" font-size="14" fill="#374151">go to the UI thread.</text>
+<circle cx="2654" cy="842" r="14" fill="#14707c"/>
+<text x="2654" y="847" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">10</text>
+<text x="2678" y="847" font-size="14" fill="#374151">If access is denied, the call goes</text>
+<text x="2678" y="866" font-size="14" fill="#374151">to the elevated worker process.</text>
+<text x="2640" y="911" font-size="18" fill="#1f2937" font-weight="700">Remote control (fork)</text>
+<circle cx="2654" cy="940" r="14" fill="#e67e22"/>
+<text x="2654" y="945" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R</text>
+<text x="2678" y="945" font-size="14" fill="#374151">A program listed in remoteallow.txt</text>
+<text x="2678" y="964" font-size="14" fill="#374151">sends a line (GET, SET, CMD);</text>
+<text x="2678" y="983" font-size="14" fill="#374151">TRemoteServer reads it on the UI</text>
+<text x="2678" y="1002" font-size="14" fill="#374151">thread, answers and sends events</text>
+<text x="2678" y="1021" font-size="14" fill="#374151">(folder, cursor) on the same channel.</text>
+<text x="2640" y="1070" font-size="18" fill="#1f2937" font-weight="700">Arrows</text>
+<path d="M2640,1095 L2700,1095" stroke="#374151" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="2712" y="1100" font-size="14" fill="#374151">call on the same thread</text>
+<path d="M2640,1121 L2700,1121" stroke="#2f6fd6" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a2)"/>
+<text x="2712" y="1126" font-size="14" fill="#374151">result handed to the UI thread</text>
+<path d="M2640,1147 L2700,1147" stroke="#14707c" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#a3)"/>
+<text x="2712" y="1152" font-size="14" fill="#374151">message to another process</text>
+<path d="M2640,1173 L2700,1173" stroke="#e67e22" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5)"/>
+<text x="2712" y="1178" font-size="14" fill="#374151">remote control (fork)</text>
+<path d="M2640,1199 L2700,1199" stroke="#9ca3af" stroke-width="2.2" marker-end="url(#a4)"/>
+<text x="2712" y="1204" font-size="14" fill="#374151">uses / loads</text>
+<text x="2640" y="1244" font-size="13" fill="#6b7280">Generated from the source (branch</text>
+<text x="2640" y="1263" font-size="13" fill="#6b7280">remote-control of versarite/doublecmd,</text>
+<text x="2640" y="1282" font-size="13" fill="#6b7280">on top of master), 2026-12-01.</text>
+<text x="2640" y="1301" font-size="13" fill="#6b7280">Unit names in the last line of each</text>
+<text x="2640" y="1320" font-size="13" fill="#6b7280">box; groups and units: see the</text>
+<text x="2640" y="1339" font-size="13" fill="#6b7280">unit dependency picture.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphODljZmU0Mi03NjIwLTQ5N2YtOTE3MS03NTdmY2I2YjZiNTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMSKdlAnnONEY29jIAgKTBMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OTllYmUyZC02Y2ZjLTRlYmMtOTRjYy01YWY3YTE2ZjJkZjlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2c+HV3/lNahCqoobMiDOMAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLoe2AbDrmv3bELfi/oZCWYxC02moMaXio3akU2g4NiqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHcQTAe5KSq9CG/nWgLMrPcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIM51h88wSHvk31YtB6VaQc2/1SBF46sH4MxQHPQ4zXtNZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX2zZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE4OWNmZTQyLTc2MjAtNDk3Zi05MTcxLTc1N2ZjYjZiNmI1Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzOGFhN2JkLWIxOTEtNDlhNy1iMDUzLWJhMDgzMzJmN2U2MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAuh7YBsOua/dsQt+L+hkJZjELTaagxpeKjdqRTaDg2KqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxMJ7WnVk+zixyv275Pe3rI5LmI/d/NMgN9oMSY6YZsOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbpx9EE4QhupJLN20FyAkeeQqZRzfG0bQg+oBMiOVrzB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMy+rFFUctD+eMe5XI2Uf/HAdekl+h3KsUe5m3uws76tXNpTR5lNd8f37Jr70yDcAthT8UooYEf8x1b8Hm8lX4w=</c2pa:manifest></metadata></svg>

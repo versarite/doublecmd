@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2060" viewBox="0 0 3000 2060" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4c8cf"/></marker><marker id="ahu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a1a1"/></marker></defs>
+<rect width="3000" height="2060" fill="#ffffff"/>
+<text x="40" y="54" font-size="32" font-weight="700" fill="#1f2937">Double Commander — unit dependencies by subsystem</text>
+<text x="40" y="86" font-size="15" fill="#374151">Each box is a group of units (a folder of src\ or a family of units in src\ itself); the number is how many units it holds. Each arrow points from a group to a group it uses (uses clauses);</text>
+<text x="40" y="108" font-size="15" fill="#374151">its width grows with the number of uses. Grey arrows point down the layers. Light red dashed arrows point up, against the layering: about 3 in 4 of these uses are in implementation sections (allowed in Pascal), the rest come from the grouping.</text>
+<text x="40" y="130" font-size="15" fill="#374151">Generated from the source (branch remote-control of versarite/doublecmd, on top of master) on 2026-12-01: 516 units in src\, 4412 uses, 3608 between groups. Arrows with fewer than 8 uses are left out (except those of the remote control) to keep the picture readable; light grey arrows go to the shared basics (Settings, Utilities, components).</text>
+<path d="M998.9,527.0 C998.9,926.6 354.5,1015.4 354.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="3.57" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1003.8,1017.0 C1003.8,1306.3 1435.2,1370.7 1435.2,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.44" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2688.0,1507.0 C2688.0,1575.8 1645.7,1591.2 1645.7,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.39" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M322.5,527.0 C322.5,926.6 252.5,1015.4 252.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="2.32" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1150.0,527.0 C1150.0,1036.8 1467.6,1150.2 1467.6,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.22" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M443.8,1017.0 C443.8,1306.3 1338.1,1370.7 1338.1,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.18" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M493.3,1507.0 C493.3,1575.8 1354.3,1591.2 1354.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.09" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2123.8,1017.0 C2123.8,1306.3 1597.1,1370.7 1597.1,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.05" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1500.0,1507.0 C1500.0,1575.8 1516.2,1591.2 1516.2,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.01" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1036.7,527.0 C1036.7,1036.8 530.9,1150.2 530.9,1660.0" fill="none" stroke="#c9ccd2" stroke-width="2.01" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M520.8,527.0 C520.8,1036.8 1370.5,1150.2 1370.5,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.99" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M379.2,527.0 C379.2,1036.8 459.3,1150.2 459.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.89" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1053.3,1507.0 C1053.3,1575.8 1451.4,1591.2 1451.4,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.85" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1034.2,282.0 C1034.2,791.9 371.5,905.1 371.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.85" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M791.2,1017.0 C791.2,1196.1 320.5,1235.9 320.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.85" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2187.5,1262.0 C2187.5,1441.1 1613.3,1480.9 1613.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.80" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M876.2,1017.0 C876.2,1306.3 495.1,1370.7 495.1,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.80" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1568.0,772.0 C1568.0,1171.6 1548.6,1260.4 1548.6,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.78" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2705.0,1262.0 C2705.0,1441.1 1661.9,1480.9 1661.9,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.73" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M273.8,1017.0 C273.8,1196.1 235.5,1235.9 235.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.73" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M672.9,772.0 C672.9,1171.6 1402.9,1260.4 1402.9,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.68" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1953.8,1017.0 C1953.8,1196.1 490.5,1235.9 490.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.63" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1263.3,527.0 C1263.3,1036.8 2433.3,1150.2 2433.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.63" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1714.0,527.0 C1714.0,926.6 456.5,1015.4 456.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.63" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2145.0,1507.0 C2145.0,1575.8 1581.0,1591.2 1581.0,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.60" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M417.9,772.0 C417.9,1061.3 269.5,1125.7 269.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.60" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M337.5,1262.0 C337.5,1441.1 441.4,1480.9 441.4,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.57" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1932.5,1262.0 C1932.5,1330.8 507.5,1346.2 507.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.55" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2620.8,527.0 C2620.8,1036.8 1629.5,1150.2 1629.5,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.55" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1432.0,772.0 C1432.0,1171.6 566.7,1260.4 566.7,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.55" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M316.2,1017.0 C316.2,1306.3 405.6,1370.7 405.6,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.55" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M252.5,1262.0 C252.5,1330.8 218.5,1346.2 218.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.55" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1996.2,1017.0 C1996.2,1306.3 656.1,1370.7 656.1,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.52" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2394.2,527.0 C2394.2,926.6 524.5,1015.4 524.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.52" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1782.0,527.0 C1782.0,1036.8 638.2,1150.2 638.2,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.52" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M502.9,772.0 C502.9,1171.6 477.2,1260.4 477.2,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.52" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2552.0,1507.0 C2552.0,1575.8 709.8,1591.2 709.8,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.52" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1641.7,1017.0 C1641.7,1306.3 1532.4,1370.7 1532.4,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.46" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2017.5,1262.0 C2017.5,1441.1 674.0,1480.9 674.0,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.46" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1204.2,282.0 C1204.2,902.1 1483.8,1039.9 1483.8,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.46" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2479.2,527.0 C2479.2,1036.8 691.9,1150.2 691.9,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.46" opacity="0.8" stroke-dasharray="7 5" marker-end="url(#ahf)"/>
+<path d="M266.7,1507.0 C266.7,1575.8 423.5,1591.2 423.5,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.46" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1402.9,1507.0 C1402.9,1575.8 620.4,1591.2 620.4,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.40" opacity="0.8" stroke-dasharray="7 5" marker-end="url(#ahf)"/>
+<path d="M1090.8,282.0 C1090.8,902.1 548.8,1039.9 548.8,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.40" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M940.0,1507.0 C940.0,1575.8 513.0,1591.2 513.0,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.36" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1585.0,1262.0 C1585.0,1441.1 1500.0,1480.9 1500.0,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.36" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1918.0,527.0 C1918.0,1036.8 1564.8,1150.2 1564.8,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.36" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1986.0,527.0 C1986.0,1036.8 2569.3,1150.2 2569.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.36" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M577.5,527.0 C577.5,1036.8 2297.3,1150.2 2297.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.33" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1289.2,282.0 C1289.2,902.1 2501.3,1039.9 2501.3,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.29" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1415.0,1017.0 C1415.0,1196.1 405.5,1235.9 405.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.26" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M897.5,1262.0 C897.5,1330.8 303.5,1346.2 303.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.26" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1067.5,1262.0 C1067.5,1441.1 1419.0,1480.9 1419.0,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.26" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M2535.0,1262.0 C2535.0,1441.1 727.7,1480.9 727.7,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.22" opacity="0.8" stroke-dasharray="7 5" marker-end="url(#ahf)"/>
+<path d="M1471.7,1017.0 C1471.7,1306.3 602.5,1370.7 602.5,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.22" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1415.0,1262.0 C1415.0,1441.1 584.6,1480.9 584.6,1660.0" fill="none" stroke="#c9ccd2" stroke-width="1.18" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1364.0,772.0 C1364.0,1061.3 388.5,1125.7 388.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="1.18" opacity="0.8" marker-end="url(#ahf)"/>
+<path d="M1664.3,282.0 C1664.3,791.9 439.5,905.1 439.5,1415.0" fill="none" stroke="#c9ccd2" stroke-width="0.80" opacity="0.8" stroke-dasharray="7 5" marker-end="url(#ahf)"/>
+<path d="M1761.4,282.0 C1761.4,461.1 566.7,500.9 566.7,680.0" fill="none" stroke="#6f7887" stroke-width="1.12" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M1810.0,282.0 C1810.0,681.6 1001.8,770.4 1001.8,1170.0" fill="none" stroke="#6f7887" stroke-width="1.12" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M1712.9,282.0 C1712.9,571.4 465.0,635.6 465.0,925.0" fill="none" stroke="#6f7887" stroke-width="1.12" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M1955.7,282.0 C1955.7,350.9 2677.5,366.1 2677.5,435.0" fill="none" stroke="#6f7887" stroke-width="1.12" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M1798.0,190.0 C1798.0,82.3 1202.0,82.3 1202.0,190.0" fill="none" stroke="#7b8494" stroke-width="1.12" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1310.0,435.0 C1310.0,366.1 1650.0,350.9 1650.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="1.12" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M2710.0,435.0 C2710.0,366.1 1650.0,350.9 1650.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="1.12" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1202.0,190.0 C1202.0,82.3 1798.0,82.3 1798.0,190.0" fill="none" stroke="#7b8494" stroke-width="1.12" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1858.6,282.0 C1858.6,791.9 1020.0,905.1 1020.0,1415.0" fill="none" stroke="#6f7887" stroke-width="1.43" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M1636.0,772.0 C1636.0,951.1 2173.3,990.9 2173.3,1170.0" fill="none" stroke="#6f7887" stroke-width="1.89" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M392.0,1415.0 C392.0,1312.1 928.0,1312.1 928.0,1415.0" fill="none" stroke="#7b8494" stroke-width="1.89" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M715.4,772.0 C715.4,951.1 2506.7,990.9 2506.7,1170.0" fill="none" stroke="#6f7887" stroke-width="1.89" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2538.0,435.0 C2538.0,320.9 1862.0,320.9 1862.0,435.0" fill="none" stroke="#7b8494" stroke-width="1.89" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1088.8,1017.0 C1088.8,1085.8 1946.7,1101.2 1946.7,1170.0" fill="none" stroke="#6f7887" stroke-width="1.89" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M540.0,925.0 C540.0,856.1 1340.0,840.9 1340.0,772.0" fill="none" stroke="#e0a1a1" stroke-width="1.89" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M460.4,772.0 C460.4,951.1 295.0,990.9 295.0,1170.0" fill="none" stroke="#6f7887" stroke-width="1.89" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1260.8,282.0 C1260.8,791.9 1946.7,905.1 1946.7,1415.0" fill="none" stroke="#6f7887" stroke-width="1.89" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1046.2,1017.0 C1046.2,1196.1 1471.7,1235.9 1471.7,1415.0" fill="none" stroke="#6f7887" stroke-width="1.96" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1162.0,435.0 C1162.0,264.9 2538.0,264.9 2538.0,435.0" fill="none" stroke="#7b8494" stroke-width="1.96" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M2649.2,527.0 C2649.2,926.6 1641.7,1015.4 1641.7,1415.0" fill="none" stroke="#6f7887" stroke-width="1.96" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M2048.0,1415.0 C2048.0,1222.5 392.0,1222.5 392.0,1415.0" fill="none" stroke="#7b8494" stroke-width="1.96" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1317.5,282.0 C1317.5,350.9 2592.5,366.1 2592.5,435.0" fill="none" stroke="#6f7887" stroke-width="1.96" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M464.2,527.0 C464.2,706.1 940.0,745.9 940.0,925.0" fill="none" stroke="#6f7887" stroke-width="1.96" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M462.0,435.0 C462.0,208.9 2538.0,208.9 2538.0,435.0" fill="none" stroke="#7b8494" stroke-width="2.03" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1119.2,282.0 C1119.2,791.9 940.0,905.1 940.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.03" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2535.8,527.0 C2535.8,926.6 1060.0,1015.4 1060.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.03" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M350.8,527.0 C350.8,706.1 295.0,745.9 295.0,925.0" fill="none" stroke="#6f7887" stroke-width="2.03" opacity="0.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<path d="M2220.0,1170.0 C2220.0,880.6 990.0,816.4 990.0,527.0" fill="none" stroke="#e0a1a1" stroke-width="2.03" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1074.4,527.0 C1074.4,926.6 920.0,1015.4 920.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.03" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1175.8,282.0 C1175.8,791.9 1528.3,905.1 1528.3,1415.0" fill="none" stroke="#6f7887" stroke-width="2.09" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2507.5,527.0 C2507.5,816.4 1063.6,880.6 1063.6,1170.0" fill="none" stroke="#6f7887" stroke-width="2.09" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2733.3,1017.0 C2733.3,1196.1 1100.0,1235.9 1100.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.09" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2506.7,1017.0 C2506.7,1085.8 533.0,1101.2 533.0,1170.0" fill="none" stroke="#6f7887" stroke-width="2.09" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1500.0,772.0 C1500.0,1061.3 1000.0,1125.7 1000.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.09" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M726.7,680.0 C726.7,500.9 1030.0,461.1 1030.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="2.15" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1850.0,527.0 C1850.0,926.6 1585.0,1015.4 1585.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.15" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2710.0,435.0 C2710.0,366.1 1030.0,350.9 1030.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="2.15" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1488.0,1415.0 C1488.0,1312.1 952.0,1312.1 952.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.15" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1660.0,1415.0 C1660.0,1346.2 2460.0,1330.8 2460.0,1262.0" fill="none" stroke="#e0a1a1" stroke-width="2.15" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1147.5,282.0 C1147.5,681.6 940.0,770.4 940.0,1170.0" fill="none" stroke="#6f7887" stroke-width="2.15" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2538.0,435.0 C2538.0,264.9 1162.0,264.9 1162.0,435.0" fill="none" stroke="#7b8494" stroke-width="2.15" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M2608.0,1415.0 C2608.0,1222.5 952.0,1222.5 952.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.21" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M928.0,1415.0 C928.0,1312.1 392.0,1312.1 392.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.21" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M982.5,1262.0 C982.5,1330.8 880.0,1346.2 880.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.27" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2422.5,527.0 C2422.5,816.4 499.0,880.6 499.0,1170.0" fill="none" stroke="#6f7887" stroke-width="2.27" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M528.8,1017.0 C528.8,1196.1 1358.3,1235.9 1358.3,1415.0" fill="none" stroke="#6f7887" stroke-width="2.27" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1488.0,1415.0 C1488.0,1267.3 392.0,1267.3 392.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.27" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M726.7,1660.0 C726.7,1591.2 220.0,1575.8 220.0,1507.0" fill="none" stroke="#e0a1a1" stroke-width="2.27" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M610.0,435.0 C610.0,366.1 1030.0,350.9 1030.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="2.33" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M1528.3,1017.0 C1528.3,1085.8 970.9,1101.2 970.9,1170.0" fill="none" stroke="#6f7887" stroke-width="2.33" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1225.6,527.0 C1225.6,816.4 2060.0,880.6 2060.0,1170.0" fill="none" stroke="#6f7887" stroke-width="2.33" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M549.2,527.0 C549.2,926.6 1415.0,1015.4 1415.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.38" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1062.5,282.0 C1062.5,681.6 397.0,770.4 397.0,1170.0" fill="none" stroke="#6f7887" stroke-width="2.38" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1585.0,1017.0 C1585.0,1196.1 960.0,1235.9 960.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.43" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1345.8,282.0 C1345.8,791.9 2506.7,905.1 2506.7,1415.0" fill="none" stroke="#6f7887" stroke-width="2.43" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2620.0,1017.0 C2620.0,1085.8 1094.5,1101.2 1094.5,1170.0" fill="none" stroke="#6f7887" stroke-width="2.43" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2780.0,1415.0 C2780.0,1346.2 2460.0,1330.8 2460.0,1262.0" fill="none" stroke="#e0a1a1" stroke-width="2.48" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M2608.0,1415.0 C2608.0,1177.7 392.0,1177.7 392.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.48" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M507.5,1262.0 C507.5,1330.8 780.0,1346.2 780.0,1415.0" fill="none" stroke="#6f7887" stroke-width="2.48" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M578.7,1660.0 C578.7,1527.3 1488.0,1527.3 1488.0,1660.0" fill="none" stroke="#7b8494" stroke-width="2.48" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M2538.0,435.0 C2538.0,208.9 462.0,208.9 462.0,435.0" fill="none" stroke="#7b8494" stroke-width="2.48" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1512.0,1415.0 C1512.0,1312.1 2048.0,1312.1 2048.0,1415.0" fill="none" stroke="#7b8494" stroke-width="2.58" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M435.8,527.0 C435.8,816.4 847.3,880.6 847.3,1170.0" fill="none" stroke="#6f7887" stroke-width="2.67" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M928.0,1170.0 C928.0,1067.1 392.0,1067.1 392.0,1170.0" fill="none" stroke="#7b8494" stroke-width="2.67" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M392.0,1170.0 C392.0,1067.1 928.0,1067.1 928.0,1170.0" fill="none" stroke="#7b8494" stroke-width="2.71" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M545.4,772.0 C545.4,951.1 878.2,990.9 878.2,1170.0" fill="none" stroke="#6f7887" stroke-width="2.76" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M918.8,1017.0 C918.8,1085.8 909.1,1101.2 909.1,1170.0" fill="none" stroke="#6f7887" stroke-width="2.76" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M578.7,1660.0 C578.7,1452.6 2421.3,1452.6 2421.3,1660.0" fill="none" stroke="#7b8494" stroke-width="2.76" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M1310.0,435.0 C1310.0,366.1 1030.0,350.9 1030.0,282.0" fill="none" stroke="#e0a1a1" stroke-width="2.88" opacity="0.7" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<path d="M358.8,1017.0 C358.8,1085.8 816.4,1101.2 816.4,1170.0" fill="none" stroke="#6f7887" stroke-width="3.00" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M961.2,1017.0 C961.2,1196.1 900.0,1235.9 900.0,1415.0" fill="none" stroke="#6f7887" stroke-width="3.00" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2166.2,1017.0 C2166.2,1196.1 2173.3,1235.9 2173.3,1415.0" fill="none" stroke="#6f7887" stroke-width="3.00" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M407.5,527.0 C407.5,926.6 840.0,1015.4 840.0,1415.0" fill="none" stroke="#6f7887" stroke-width="3.08" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M401.2,1017.0 C401.2,1196.1 800.0,1235.9 800.0,1415.0" fill="none" stroke="#6f7887" stroke-width="3.08" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2038.8,1017.0 C2038.8,1085.8 1032.7,1101.2 1032.7,1170.0" fill="none" stroke="#6f7887" stroke-width="3.18" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M2081.2,1017.0 C2081.2,1196.1 1040.0,1235.9 1040.0,1415.0" fill="none" stroke="#6f7887" stroke-width="3.22" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1358.3,1017.0 C1358.3,1085.8 431.0,1101.2 431.0,1170.0" fill="none" stroke="#6f7887" stroke-width="3.25" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M587.9,772.0 C587.9,1061.3 860.0,1125.7 860.0,1415.0" fill="none" stroke="#6f7887" stroke-width="3.32" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1512.0,1415.0 C1512.0,1267.3 2608.0,1267.3 2608.0,1415.0" fill="none" stroke="#7b8494" stroke-width="3.39" opacity="0.45" marker-end="url(#ah)"/>
+<path d="M2208.8,1017.0 C2208.8,1196.1 2733.3,1235.9 2733.3,1415.0" fill="none" stroke="#6f7887" stroke-width="3.42" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M231.2,1017.0 C231.2,1085.8 227.0,1101.2 227.0,1170.0" fill="none" stroke="#6f7887" stroke-width="3.45" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M833.8,1017.0 C833.8,1085.8 363.0,1101.2 363.0,1170.0" fill="none" stroke="#6f7887" stroke-width="3.73" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M1911.2,1017.0 C1911.2,1085.8 465.0,1101.2 465.0,1170.0" fill="none" stroke="#6f7887" stroke-width="3.81" opacity="0.6" marker-end="url(#ah)"/>
+<path d="M294.2,527.0 C294.2,816.4 261.0,880.6 261.0,1170.0" fill="none" stroke="#6f7887" stroke-width="3.84" opacity="0.6" marker-end="url(#ah)"/>
+<text x="20" y="1711" font-size="13" fill="#9ca3af">L0</text>
+<text x="20" y="1466" font-size="13" fill="#9ca3af">L1</text>
+<text x="20" y="1221" font-size="13" fill="#9ca3af">L2</text>
+<text x="20" y="976" font-size="13" fill="#9ca3af">L3</text>
+<text x="20" y="731" font-size="13" fill="#9ca3af">L4</text>
+<text x="20" y="486" font-size="13" fill="#9ca3af">L5</text>
+<text x="20" y="241" font-size="13" fill="#9ca3af">L6</text>
+<rect x="1000.0" y="190.0" width="380" height="92" rx="9" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="1190.0" y="220.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a93226">Main window</text>
+<text x="1190.0" y="244.0" text-anchor="middle" font-size="14" fill="#374151">fmain, notebooks, toolbars, drive bar</text>
+<text x="1190.0" y="263.0" text-anchor="middle" font-size="14" fill="#374151">doublecmd.lpr, dmCommonData</text>
+<rect x="1326.0" y="177.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+<text x="1350.0" y="194.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a93226">16</text>
+<rect x="1620.0" y="190.0" width="380" height="92" rx="9" fill="#fff1db" stroke="#e67e22" stroke-width="2"/>
+<text x="1810.0" y="220.0" text-anchor="middle" font-size="20" font-weight="700" fill="#b9600c">Remote control</text>
+<text x="1810.0" y="244.0" text-anchor="middle" font-size="14" fill="#374151">uRemoteControl: pipe / socket server</text>
+<text x="1810.0" y="263.0" text-anchor="middle" font-size="14" fill="#374151">proposed in the fork (remote-control)</text>
+<rect x="1946.0" y="177.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#e67e22" stroke-width="1.5"/>
+<text x="1970.0" y="194.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b9600c">1</text>
+<rect x="1630.0" y="177.0" width="56" height="24" rx="12" fill="#f39c12"/>
+<text x="1658.0" y="194.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">FORK</text>
+<rect x="260.0" y="435.0" width="380" height="92" rx="9" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="450.0" y="465.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a93226">Dialogs</text>
+<text x="450.0" y="489.0" text-anchor="middle" font-size="14" fill="#374151">copy / move, pack, rename, sync dirs</text>
+<text x="450.0" y="508.0" text-anchor="middle" font-size="14" fill="#374151">properties, links, splitter ...</text>
+<rect x="586.0" y="422.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+<text x="610.0" y="439.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a93226">36</text>
+<rect x="960.0" y="435.0" width="380" height="92" rx="9" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="1150.0" y="465.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a93226">Options</text>
+<text x="1150.0" y="489.0" text-anchor="middle" font-size="14" fill="#374151">fOptions + the pages in frames\</text>
+<text x="1150.0" y="508.0" text-anchor="middle" font-size="14" fill="#374151">quick search, column / tooltip editors</text>
+<rect x="1286.0" y="422.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+<text x="1310.0" y="439.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a93226">64</text>
+<rect x="1660.0" y="435.0" width="380" height="92" rx="9" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="1850.0" y="465.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a93226">Viewer, editor, differ</text>
+<text x="1850.0" y="489.0" text-anchor="middle" font-size="14" fill="#374151">fViewer, fEditor, fDiffer</text>
+<text x="1850.0" y="508.0" text-anchor="middle" font-size="14" fill="#374151">highlighters, binary diff</text>
+<rect x="1986.0" y="422.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+<text x="2010.0" y="439.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a93226">20</text>
+<rect x="2360.0" y="435.0" width="380" height="92" rx="9" fill="#efe4f8" stroke="#8e44ad" stroke-width="2"/>
+<text x="2550.0" y="465.0" text-anchor="middle" font-size="20" font-weight="700" fill="#6c3483">Commands</text>
+<text x="2550.0" y="489.0" text-anchor="middle" font-size="14" fill="#374151">uMainCommands (cm_...), uFormCommands</text>
+<text x="2550.0" y="508.0" text-anchor="middle" font-size="14" fill="#374151">uShowForm, uShellExecute, command line</text>
+<rect x="2686.0" y="422.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="2710.0" y="439.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c3483">8</text>
+<rect x="376.7" y="680.0" width="380" height="92" rx="9" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="566.7" y="710.0" text-anchor="middle" font-size="20" font-weight="700" fill="#14707c">File views</text>
+<text x="566.7" y="734.0" text-anchor="middle" font-size="14" fill="#374151">uFileView, columns / brief / thumbnails</text>
+<text x="566.7" y="753.0" text-anchor="middle" font-size="14" fill="#374151">workers: list, properties, sizes</text>
+<rect x="702.7" y="667.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#1b8a99" stroke-width="1.5"/>
+<text x="726.7" y="684.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14707c">13</text>
+<rect x="1310.0" y="680.0" width="380" height="92" rx="9" fill="#e3f4f6" stroke="#1b8a99" stroke-width="2"/>
+<text x="1500.0" y="710.0" text-anchor="middle" font-size="20" font-weight="700" fill="#14707c">Search</text>
+<text x="1500.0" y="734.0" text-anchor="middle" font-size="14" fill="#374151">fFindDlg, uFindThread, uFindFiles</text>
+<text x="1500.0" y="753.0" text-anchor="middle" font-size="14" fill="#374151">search templates, content search</text>
+<rect x="1636.0" y="667.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#1b8a99" stroke-width="1.5"/>
+<text x="1660.0" y="684.0" text-anchor="middle" font-size="13" font-weight="700" fill="#14707c">8</text>
+<rect x="2243.3" y="680.0" width="380" height="92" rx="9" fill="#efe4f8" stroke="#8e44ad" stroke-width="2"/>
+<text x="2433.3" y="710.0" text-anchor="middle" font-size="20" font-weight="700" fill="#6c3483">Lua scripting</text>
+<text x="2433.3" y="734.0" text-anchor="middle" font-size="14" fill="#374151">uLuaPas, uLuaStd</text>
+<text x="2433.3" y="753.0" text-anchor="middle" font-size="14" fill="#374151">scripts and WDX in Lua</text>
+<rect x="2569.3" y="667.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="2593.3" y="684.0" text-anchor="middle" font-size="13" font-weight="700" fill="#6c3483">3</text>
+<rect x="190.0" y="925.0" width="380" height="92" rx="9" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="380.0" y="955.0" text-anchor="middle" font-size="20" font-weight="700" fill="#226b43">Local file system</text>
+<text x="380.0" y="979.0" text-anchor="middle" font-size="14" fill="#374151">filesources\filesystem (+temp, mounted,</text>
+<text x="380.0" y="998.0" text-anchor="middle" font-size="14" fill="#374151">recycle bin): list, copy, delete ...</text>
+<rect x="516.0" y="912.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="540.0" y="929.0" text-anchor="middle" font-size="13" font-weight="700" fill="#226b43">21</text>
+<rect x="750.0" y="925.0" width="380" height="92" rx="9" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="940.0" y="955.0" text-anchor="middle" font-size="20" font-weight="700" fill="#226b43">Archives</text>
+<text x="940.0" y="979.0" text-anchor="middle" font-size="14" fill="#374151">WCX plugins, MultiArc (external</text>
+<text x="940.0" y="998.0" text-anchor="middle" font-size="14" fill="#374151">packers), tar writer</text>
+<rect x="1076.0" y="912.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="1100.0" y="929.0" text-anchor="middle" font-size="13" font-weight="700" fill="#226b43">23</text>
+<rect x="1310.0" y="925.0" width="380" height="92" rx="9" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="1500.0" y="955.0" text-anchor="middle" font-size="20" font-weight="700" fill="#226b43">Plugin file systems</text>
+<text x="1500.0" y="979.0" text-anchor="middle" font-size="14" fill="#374151">filesources\wfxplugin</text>
+<text x="1500.0" y="998.0" text-anchor="middle" font-size="14" fill="#374151">(FTP, SFTP, ... as WFX plugins)</text>
+<rect x="1636.0" y="912.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="1660.0" y="929.0" text-anchor="middle" font-size="13" font-weight="700" fill="#226b43">13</text>
+<rect x="1870.0" y="925.0" width="380" height="92" rx="9" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="2060.0" y="955.0" text-anchor="middle" font-size="20" font-weight="700" fill="#226b43">Desktop &amp; network</text>
+<text x="2060.0" y="979.0" text-anchor="middle" font-size="14" fill="#374151">GIO (Linux), shell folders and</text>
+<text x="2060.0" y="998.0" text-anchor="middle" font-size="14" fill="#374151">network (Windows), Google, trash</text>
+<rect x="2196.0" y="912.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="2220.0" y="929.0" text-anchor="middle" font-size="13" font-weight="700" fill="#226b43">31</text>
+<rect x="2430.0" y="925.0" width="380" height="92" rx="9" fill="#e6f4ea" stroke="#2e8b57" stroke-width="2"/>
+<text x="2620.0" y="955.0" text-anchor="middle" font-size="20" font-weight="700" fill="#226b43">Lists as folders</text>
+<text x="2620.0" y="979.0" text-anchor="middle" font-size="14" fill="#374151">search results, stash, multi-list,</text>
+<text x="2620.0" y="998.0" text-anchor="middle" font-size="14" fill="#374151">virtual file system list</text>
+<rect x="2756.0" y="912.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="2780.0" y="929.0" text-anchor="middle" font-size="13" font-weight="700" fill="#226b43">9</text>
+<rect x="190.0" y="1170.0" width="380" height="92" rx="9" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="380.0" y="1200.0" text-anchor="middle" font-size="20" font-weight="700" fill="#2d4787">Operations</text>
+<text x="380.0" y="1224.0" text-anchor="middle" font-size="14" fill="#374151">uFileSourceOperation + copy, move ...</text>
+<text x="380.0" y="1243.0" text-anchor="middle" font-size="14" fill="#374151">uOperationsManager, uOperationThread</text>
+<rect x="516.0" y="1157.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#3b5ba9" stroke-width="1.5"/>
+<text x="540.0" y="1174.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2d4787">26</text>
+<rect x="750.0" y="1170.0" width="380" height="92" rx="9" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="940.0" y="1200.0" text-anchor="middle" font-size="20" font-weight="700" fill="#2d4787">File source framework</text>
+<text x="940.0" y="1224.0" text-anchor="middle" font-size="14" fill="#374151">uFileSource, manager, properties,</text>
+<text x="940.0" y="1243.0" text-anchor="middle" font-size="14" fill="#374151">watcher, archive / virtual bases</text>
+<rect x="1076.0" y="1157.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#3b5ba9" stroke-width="1.5"/>
+<text x="1100.0" y="1174.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2d4787">13</text>
+<rect x="1310.0" y="1170.0" width="380" height="92" rx="9" fill="#e8eefb" stroke="#3b5ba9" stroke-width="2"/>
+<text x="1500.0" y="1200.0" text-anchor="middle" font-size="20" font-weight="700" fill="#2d4787">Elevation</text>
+<text x="1500.0" y="1224.0" text-anchor="middle" font-size="14" fill="#374151">rpc\: worker process with admin rights</text>
+<text x="1500.0" y="1243.0" text-anchor="middle" font-size="14" fill="#374151">uAdministrator, uElevation, uWorker</text>
+<rect x="1636.0" y="1157.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#3b5ba9" stroke-width="1.5"/>
+<text x="1660.0" y="1174.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2d4787">10</text>
+<rect x="1870.0" y="1170.0" width="380" height="92" rx="9" fill="#fdeee0" stroke="#d9822b" stroke-width="2"/>
+<text x="2060.0" y="1200.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a85f17">Plugin interfaces</text>
+<text x="2060.0" y="1224.0" text-anchor="middle" font-size="14" fill="#374151">WCX, WDX, WFX, WLX, DSX modules</text>
+<text x="2060.0" y="1243.0" text-anchor="middle" font-size="14" fill="#374151">built-in WDX (EXIF, Office, ODF)</text>
+<rect x="2196.0" y="1157.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#d9822b" stroke-width="1.5"/>
+<text x="2220.0" y="1174.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a85f17">15</text>
+<rect x="2430.0" y="1170.0" width="380" height="92" rx="9" fill="#fdeee0" stroke="#d9822b" stroke-width="2"/>
+<text x="2620.0" y="1200.0" text-anchor="middle" font-size="20" font-weight="700" fill="#a85f17">Icons &amp; thumbnails</text>
+<text x="2620.0" y="1224.0" text-anchor="middle" font-size="14" fill="#374151">uPixMapManager, uThumbnails,</text>
+<text x="2620.0" y="1243.0" text-anchor="middle" font-size="14" fill="#374151">image readers (PSD, PNM, SVG, HEIF ...)</text>
+<rect x="2756.0" y="1157.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#d9822b" stroke-width="1.5"/>
+<text x="2780.0" y="1174.0" text-anchor="middle" font-size="13" font-weight="700" fill="#a85f17">19</text>
+<rect x="190.0" y="1415.0" width="380" height="92" rx="9" fill="#fdf6d8" stroke="#c9a227" stroke-width="2"/>
+<text x="380.0" y="1445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#8f7214">Settings</text>
+<text x="380.0" y="1469.0" text-anchor="middle" font-size="14" fill="#374151">uGlobs (doublecmd.xml), uLng,</text>
+<text x="380.0" y="1488.0" text-anchor="middle" font-size="14" fill="#374151">hot keys, hot dirs, colours, tabs</text>
+<rect x="516.0" y="1402.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c9a227" stroke-width="1.5"/>
+<text x="540.0" y="1419.0" text-anchor="middle" font-size="13" font-weight="700" fill="#8f7214">17</text>
+<rect x="750.0" y="1415.0" width="380" height="92" rx="9" fill="#fdf6d8" stroke="#c9a227" stroke-width="2"/>
+<text x="940.0" y="1445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#8f7214">File model</text>
+<text x="940.0" y="1469.0" text-anchor="middle" font-size="14" fill="#374151">uFile, uFileProperty, masks,</text>
+<text x="940.0" y="1488.0" text-anchor="middle" font-size="14" fill="#374151">sorting, columns, descriptions</text>
+<rect x="1076.0" y="1402.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#c9a227" stroke-width="1.5"/>
+<text x="1100.0" y="1419.0" text-anchor="middle" font-size="13" font-weight="700" fill="#8f7214">13</text>
+<rect x="1310.0" y="1415.0" width="380" height="92" rx="9" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="1500.0" y="1445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#374151">Platform layer</text>
+<text x="1500.0" y="1469.0" text-anchor="middle" font-size="14" fill="#374151">uOSUtils, uOSForms, clipboard,</text>
+<text x="1500.0" y="1488.0" text-anchor="middle" font-size="14" fill="#374151">drag &amp; drop, watchers, trash</text>
+<rect x="1636.0" y="1402.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1660.0" y="1419.0" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">19</text>
+<rect x="1870.0" y="1415.0" width="380" height="92" rx="9" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="2060.0" y="1445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#374151">Windows</text>
+<text x="2060.0" y="1469.0" text-anchor="middle" font-size="14" fill="#374151">platform\win: shell, context menu,</text>
+<text x="2060.0" y="1488.0" text-anchor="middle" font-size="14" fill="#374151">dark mode, WinRT, network</text>
+<rect x="2196.0" y="1402.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="2220.0" y="1419.0" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">21</text>
+<rect x="2430.0" y="1415.0" width="380" height="92" rx="9" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="2620.0" y="1445.0" text-anchor="middle" font-size="20" font-weight="700" fill="#374151">Linux / macOS / Unix</text>
+<text x="2620.0" y="1469.0" text-anchor="middle" font-size="14" fill="#374151">platform\unix: GIO, mime, Qt / GTK,</text>
+<text x="2620.0" y="1488.0" text-anchor="middle" font-size="14" fill="#374151">Wayland, Darwin, Haiku</text>
+<rect x="2756.0" y="1402.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="2780.0" y="1419.0" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">74</text>
+<rect x="376.7" y="1660.0" width="380" height="92" rx="9" fill="#eeeeef" stroke="#6b7280" stroke-width="2"/>
+<text x="566.7" y="1690.0" text-anchor="middle" font-size="20" font-weight="700" fill="#374151">Utilities</text>
+<text x="566.7" y="1714.0" text-anchor="middle" font-size="14" fill="#374151">uDCUtils, uDebug, uShowMsg, uLog,</text>
+<text x="566.7" y="1733.0" text-anchor="middle" font-size="14" fill="#374151">regular expressions, encodings, hashes</text>
+<rect x="702.7" y="1647.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="726.7" y="1664.0" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">23</text>
+<rect x="1310.0" y="1660.0" width="380" height="92" rx="9" fill="#f6f6f7" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1500.0" y="1690.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4b5563">components\doublecmd</text>
+<text x="1500.0" y="1714.0" text-anchor="middle" font-size="14" fill="#374151">DCStrUtils, DCOSUtils, DCClassesUtf8,</text>
+<text x="1500.0" y="1733.0" text-anchor="middle" font-size="14" fill="#374151">DCBasicTypes (base library)</text>
+<rect x="1636.0" y="1647.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1660.0" y="1664.0" text-anchor="middle" font-size="13" font-weight="700" fill="#4b5563">17</text>
+<rect x="2243.3" y="1660.0" width="380" height="92" rx="9" fill="#f6f6f7" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="2433.3" y="1690.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4b5563">Other components</text>
+<text x="2433.3" y="1714.0" text-anchor="middle" font-size="14" fill="#374151">KASToolBar, kascrypt, Image32,</text>
+<text x="2433.3" y="1733.0" text-anchor="middle" font-size="14" fill="#374151">viewer, chsdet, virtual terminal</text>
+<rect x="2569.3" y="1647.0" width="48" height="24" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="2593.3" y="1664.0" text-anchor="middle" font-size="13" font-weight="700" fill="#4b5563">50</text>
+<text x="40" y="1910" font-size="16" font-weight="700" fill="#1f2937">Groups</text>
+<rect x="40" y="1924" width="26" height="16" rx="3" fill="#fde8e8" stroke="#c0392b" stroke-width="1.5"/>
+<text x="74" y="1937" font-size="14" fill="#374151">user interface</text>
+<rect x="234" y="1924" width="26" height="16" rx="3" fill="#efe4f8" stroke="#8e44ad" stroke-width="1.5"/>
+<text x="268" y="1937" font-size="14" fill="#374151">commands, scripting</text>
+<rect x="473" y="1924" width="26" height="16" rx="3" fill="#e3f4f6" stroke="#1b8a99" stroke-width="1.5"/>
+<text x="507" y="1937" font-size="14" fill="#374151">file views, search</text>
+<rect x="703" y="1924" width="26" height="16" rx="3" fill="#e6f4ea" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="737" y="1937" font-size="14" fill="#374151">file sources (what a panel shows)</text>
+<rect x="1068" y="1924" width="26" height="16" rx="3" fill="#e8eefb" stroke="#3b5ba9" stroke-width="1.5"/>
+<text x="1102" y="1937" font-size="14" fill="#374151">framework, operations, elevation</text>
+<rect x="1424" y="1924" width="26" height="16" rx="3" fill="#fdeee0" stroke="#d9822b" stroke-width="1.5"/>
+<text x="1458" y="1937" font-size="14" fill="#374151">plugins, icons, thumbnails</text>
+<rect x="1726" y="1924" width="26" height="16" rx="3" fill="#fdf6d8" stroke="#c9a227" stroke-width="1.5"/>
+<text x="1760" y="1937" font-size="14" fill="#374151">settings, file model</text>
+<rect x="1974" y="1924" width="26" height="16" rx="3" fill="#eeeeef" stroke="#6b7280" stroke-width="1.5"/>
+<text x="2008" y="1937" font-size="14" fill="#374151">platform, utilities</text>
+<rect x="2213" y="1924" width="26" height="16" rx="3" fill="#f6f6f7" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="2247" y="1937" font-size="14" fill="#374151">components\ (libraries of the project)</text>
+<rect x="2623" y="1924" width="26" height="16" rx="3" fill="#fff1db" stroke="#e67e22" stroke-width="1.5"/>
+<text x="2657" y="1937" font-size="14" fill="#374151">remote control (proposed addition)</text>
+<path d="M40,1968 L110,1968" stroke="#7b8494" stroke-width="2.5" opacity="0.7" marker-end="url(#ah)"/>
+<text x="120" y="1973" font-size="14" fill="#374151">uses (also in interface sections)</text>
+<path d="M400,1968 L470,1968" stroke="#7b8494" stroke-width="2.5" opacity="0.7" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="480" y="1973" font-size="14" fill="#374151">uses in implementation sections only</text>
+<path d="M790,1968 L860,1968" stroke="#e0a1a1" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ahu)"/>
+<text x="870" y="1973" font-size="14" fill="#374151">uses against the layering (up)</text>
+<rect x="1150" y="1956" width="48" height="24" rx="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/><text x="1174" y="1973" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">n</text>
+<text x="1206" y="1973" font-size="14" fill="#374151">units in the group (components: units used by src\)</text>
+<text x="40" y="2008" font-size="13" fill="#6b7280">L0 ... L6: layers by role, top = closest to the user. LCL, FPC and the plugins\ and tools\ programs are not shown. Unit lists per group: see DoubleCommander_Architecture.md.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ZmY2OTc3NC0zZTEzLTQzMTAtYTkxYi1hNjNlNjVkNjk1YzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBJyGH/Xrhcj1NzavjbHWa4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiM2RhNTBiNy00ZWMxLTQ1OTgtYmExNC01ZWQyNGI4MWRlMzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomBz8ckBDyCo/LGsWDegq7wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+R+YKW2XfcQWmBN098m7dVwTj0DrPvJTWG6uifYZ2BKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKEakd2iOMUCqxorkpXrtUkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMtLhoTUd8qv906+yuoUFv4DuxU07RQVwynBx3i5n09BZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GbSYZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdmZjY5Nzc0LTNlMTMtNDMxMC1hOTFiLWE2M2U2NWQ2OTVjMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ2OTY3ZDhiLTI5NzUtNGRjMy1hMzFlLTFhYjQwYWVkZmIxY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD5H5gpbZd9xBaYE3T3ybt1XBOPQOs+8lNYbq6J9hnYEqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvEadqVZnYWa436CG402s8lOdEqLI50IsZufF8zHvTxWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO8EMEu7laX1zutEQ+AwiG3+0ZMMuqLnZZrj9aQ2ILXt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPA0la8bh88t+k9fG6waeSOXmd0KNOjIk5nFikccKm8NPEGOCeVjR4H5PEl0x/IbetS3Myn+lW4Oavo76bJnnss=</c2pa:manifest></metadata></svg>
