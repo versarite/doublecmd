@@ -1098,7 +1098,7 @@ end;
 
 function TShellTreeView.ShellTreeViewSort(Node1, Node2: TTreeNode): Integer;
 begin
-  Result:= CompareStrings(Node1.Text, Node2.Text, gSortNatural, gSortSpecial, gSortCaseSensitivity);
+  Result:= CompareStringsWithGlobalSetting(Node1.Text, Node2.Text);
 end;
 
 { TfrmMain }
@@ -5765,7 +5765,7 @@ begin
   if Assigned(LeftPty) and (((gTermWindowMode = twmPerTab) and Assigned(nbLeft.ActivePage) and (TFileViewPage(nbLeft.ActivePage).TermSyncMode = 2)) or
                             ((gTermWindowMode < twmPerTab) and (gTermSyncModeLeft = 2))) then
   begin
-{$IF DEFINED(XDG) or DEFINED(MSWINDOWS)}
+{$IF DEFINED(XDG) or DEFINED(DARWIN) or DEFINED(MSWINDOWS)}
     Target := GetCurrentDirectory(LeftPty.ChildHandle);
     if Target <> FLastTermCwdLeft then
     begin
@@ -5781,7 +5781,7 @@ begin
   if Assigned(RightPty) and (((gTermWindowMode = twmPerTab) and Assigned(nbRight.ActivePage) and (TFileViewPage(nbRight.ActivePage).TermSyncMode = 2)) or
                              ((gTermWindowMode < twmPerTab) and (gTermSyncModeRight = 2))) then
   begin
-{$IF DEFINED(XDG) or DEFINED(MSWINDOWS)}
+{$IF DEFINED(XDG) or DEFINED(DARWIN) or DEFINED(MSWINDOWS)}
     Target := GetCurrentDirectory(RightPty.ChildHandle);
     if Target <> FLastTermCwdRight then
     begin
@@ -8206,7 +8206,7 @@ begin
     if Drive^.DriveType = dtVirtual then
     begin
       if Drive^.FileSystem = 'VFS' then
-        Commands.DoOpenVirtualFileSystemList(aFileView)
+        Commands.DoOpenVirtualFileSystemList(EmptyStr, aFileView)
       else begin
         ChooseFileSource(aFileView, GetNetworkPath(Drive));
         if ActivateIfNeeded and (tb_activate_panel_on_click in gDirTabOptions) then
