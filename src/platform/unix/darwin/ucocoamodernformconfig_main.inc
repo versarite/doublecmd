@@ -28,7 +28,7 @@ end;
 
 procedure goToHistoryAction( const fsIndex: Integer; const pathIndex: Integer );
 begin
-  frmMain.ActiveFrame.GoToHistoryIndex( fsIndex, pathIndex );
+  frmMain.ActiveFrame.GoToHistoryIndexInNewThread( fsIndex, pathIndex );
 end;
 
 procedure showModeAction( const Sender: id );
@@ -811,7 +811,7 @@ const
 
     titleBar: (
       transparent: False;
-      separatorStyle: NSTitlebarSeparatorStyleAutomatic;
+      separatorStyle: NSTitlebarSeparatorStyleNone;
     );
 
     toolBar: (

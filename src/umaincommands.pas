@@ -887,7 +887,7 @@ begin
           else if not ChooseFileSource(TargetPage.FileView, TargetPage.FileView.FileSource, aFile) then
             begin
               ChooseFileSource(TargetPage.FileView, aFile.Path);
-              TargetPage.FileView.SetActiveFile(aFile.Name);
+              TargetPage.FileView.SetActiveFilename(aFile.Name);
             end;
         end
       else if aFile.IsDirectory or aFile.IsLinkToDirectory then
@@ -926,7 +926,7 @@ begin
             end;
             TargetPage.FileView.AddFileSource(SourcePage.FileView.FileSource, aFile.Path);
           end;
-          TargetPage.FileView.SetActiveFile(aFile.Name);
+          TargetPage.FileView.SetActiveFilename(aFile.Name);
         except
           on e: EFileSourceException do
             MessageDlg('Error', e.Message, mtError, [mbOK], 0);
@@ -1219,7 +1219,7 @@ begin
           if not mbCompareFileNames(AFileView.CurrentPath, AFile.Path) then
           begin
             AFileView.CurrentPath:= AFile.Path;
-            AFileView.SetActiveFile(AFile.Name);
+            AFileView.SetActiveFilename(AFile.Name);
           end;
         end;
         AFile.Free;
@@ -1349,7 +1349,7 @@ begin
       NewPage := OpenArchive(aFile)
     else begin
       NewPage := OpenTab(aFile.Path);
-      NewPage.FileView.SetActiveFile(aFile.Name);
+      NewPage.FileView.SetActiveFilename(aFile.Name);
     end;
   finally
     FreeAndNil(aFile);
@@ -2714,7 +2714,7 @@ begin
       Operation.Execute;
 
       sPath := ExtractFileName(ExcludeTrailingPathDelimiter(sPath));
-      ActiveFrame.SetActiveFile(sPath);
+      ActiveFrame.SetActiveFilename(sPath);
     end;
   finally
     FreeAndNil(Operation);
@@ -4075,7 +4075,7 @@ begin
         end;
         FileClose(hFile);
         fs.Reload(ExtractFilePath(sNewFile));
-        ActiveFrame.SetActiveFile(sNewFile);
+        ActiveFrame.SetActiveFilename(sNewFile);
       end
       else if FPS_ISDIR(Attrs) then
       begin

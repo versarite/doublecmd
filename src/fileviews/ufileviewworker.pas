@@ -5,7 +5,7 @@ unit uFileViewWorker;
 interface
 
 uses
-  Classes, SysUtils, contnrs, syncobjs, DCStringHashListUtf8,
+  Classes, SysUtils, fgl, contnrs, syncobjs, DCStringHashListUtf8,
   uDisplayFile, uFile, uFileSource, uFileSorting, uFileProperty,
   DCBasicTypes,
   uFileSourceOperation,
@@ -52,6 +52,22 @@ type
     property OnStarting: TStartingWorkMethod read FOnStarting write FOnStarting;
     property Working: Boolean read IsWorking;
     property WorkType: TFileViewWorkType read FWorkType;
+  end;
+
+  { TFileViewWorkers }
+
+  TFileViewWorkers = class
+  private
+    FList: specialize TFPGObjectList<TFileViewWorker>;
+  private
+    function tryRemove(const index: Integer): Boolean;
+  public
+    constructor Create;
+    destructor Destroy; override;
+
+    procedure Add(const newWorker: TFileViewWorker);
+    procedure RemoveOrStopAll;
+    function GetCurrentWorkType: TFileViewWorkType;
   end;
 
   TFVWorkerFileList = class
@@ -254,7 +270,7 @@ implementation
 uses
   {$IFDEF timeFileView} uDebug, {$ENDIF}
   LCLProc, Graphics, DCFileAttributes,
-  uFileSourceOperationTypes, uOSUtils, DCStrUtils, uDCUtils, uExceptions,
+  uFileSourceOperationTypes, uOSUtils, DCStrUtils, uDCUtils, uExceptions, uDebug,
   uGlobs, uPixMapManager, uFileSourceProperty,
   uFileSourceCalcStatisticsOperation,
   uFileSourceOperationOptions;
@@ -367,11 +383,11 @@ begin
 
       if not Aborted then
         Execute; // virtual call
-
-      if Assigned(FOnFinished) then
-        TThread.Synchronize(Thread, @DoFinished);
     end;
   finally
+    if Assigned(FOnFinished) then
+      TThread.Synchronize(Thread, @DoFinished);
+
     FWorking := False;
     FCanBeDestroyed := True;
   end;
@@ -380,6 +396,92 @@ end;
 procedure TFileViewWorker.StartParam(Params: Pointer);
 begin
   Start;
+end;
+
+{ TFileViewWorkers }
+
+constructor TFileViewWorkers.Create;
+begin
+  FList:= specialize TFPGObjectList<TFileViewWorker>.Create(False);
+end;
+
+destructor TFileViewWorkers.Destroy;
+var
+  worker: TFileViewWorker;
+begin
+  for worker in FList do begin
+    if worker.Working then
+      DCDebug('Error: Worker still working.')
+    else if not worker.CanBeDestroyed then
+      DCDebug('Error: Worker cannot be destroyed.');
+    worker.Free;
+  end;
+  FreeAndNil(FList);
+end;
+
+function TFileViewWorkers.tryRemove(const index: Integer): Boolean;
+var
+  worker: TFileViewWorker;
+begin
+  worker:= FList[index];
+  if worker.CanBeDestroyed then
+  begin
+    worker.Free;
+    FList.Delete(index);
+    Result:= True;
+  end
+  else
+  begin
+    if worker.Working then
+      worker.Abort;
+    Result:= False;
+  end;
+end;
+
+procedure TFileViewWorkers.Add(const newWorker: TFileViewWorker);
+var
+  i: Integer = 0;
+  worker: TFileViewWorker;
+begin
+{
+  the current synchronization mechanism is insufficient to support this optimization;
+  it is therefore disabled for the time being.
+
+  while i < FList.Count do
+  begin
+    worker:= FList[i];
+    if worker.ClassName = newWorker.ClassName then
+      if tryRemove(i) then
+        continue;
+    Inc(i);
+  end;
+}
+  FList.Add(newWorker);
+end;
+
+procedure TFileViewWorkers.RemoveOrStopAll;
+var
+  i: Integer = 0;
+begin
+  // Abort any working workers and destroy those that have finished.
+  while i < FList.Count do
+  begin
+    if tryRemove(i) then
+      continue;
+    Inc(i);
+  end;
+end;
+
+function TFileViewWorkers.GetCurrentWorkType: TFileViewWorkType;
+var
+  worker: TFileViewWorker;
+begin
+  for worker in FList do
+  begin
+    if worker.Working then
+      Exit(worker.WorkType);
+  end;
+  Result := fvwtNone;
 end;
 
 { TFileListBuilder }
@@ -944,8 +1046,11 @@ begin
       FWorkingFile := FFileList.Files[FIndex];
       FWorkingUserData := FFileList.Data[FIndex];
 
-      if FFileSource.CanRetrieveProperties(FWorkingFile.FSFile, FFilePropertiesNeeded) then
+      if FFileSource.CanRetrieveProperties(FWorkingFile.FSFile, FFilePropertiesNeeded) then begin
         FFileSource.RetrieveProperties(FWorkingFile.FSFile, FFilePropertiesNeeded, FVariantProperties);
+        if Aborted then
+          Break;
+      end;
 
       if FWorkingFile.TextColor = clNone then
         FWorkingFile.TextColor:= gColorExt.GetColorBy(FWorkingFile.FSFile);
@@ -980,6 +1085,9 @@ end;
 
 procedure TFilePropertiesRetriever.DoUpdateFile;
 begin
+  if Aborted then
+    Exit;
+
   if Assigned(FUpdateFileMethod) then
     FUpdateFileMethod(FWorkingFile, FWorkingUserData);
 end;

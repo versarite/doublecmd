@@ -62,7 +62,7 @@ const
   // it's more suitable than %D, especially in Stash, iCloud, SearchResult etc.
   RunTermParams = '%d0';
   RunInTermStayOpenCmd = '%COMMANDER_PATH%/scripts/terminal.sh'; // default run in terminal command AND Stay open after command
-  RunInTermStayOpenParams = '''{command}''';
+  RunInTermStayOpenParams = '{command}';
   RunInTermCloseCmd = ''; // default run in terminal command AND Close after command
   RunInTermCloseParams = '';
   MonoSpaceFont = 'Monaco';
@@ -78,9 +78,9 @@ const
   RunTermCmd: String = 'xterm';  // default terminal
   RunTermParams: String = '';
   RunInTermStayOpenCmd: String = 'xterm'; // default run in terminal command AND Stay open after command
-  RunInTermStayOpenParams: String = '-e sh -c ''"{command}"; echo -n Press ENTER to exit... ; read a''';
+  RunInTermStayOpenParams: String = '-e sh -c ''{command}; echo -n Press ENTER to exit... ; read a''';
   RunInTermCloseCmd: String = 'xterm'; // default run in terminal command AND Close after command
-  RunInTermCloseParams: String = '-e sh -c ''{command}''';
+  RunInTermCloseParams: String = '-e sh -c {command}';
   MonoSpaceFont: String = 'Monospace';
   {$ENDIF}
   fmtCommandPath = '[%s]$:';
@@ -154,10 +154,6 @@ function GetShell : String;
    Formats parameters which will execute Command via shell.
 }
 procedure FormatShell(Process: TProcess; const Command: String);
-{en
-   Formats a string which will execute Command in a terminal.
-}
-procedure FormatTerminal(var sCmd: String; var sParams: String; bKeepTerminalOpen: tTerminalEndindMode);
 {en
    Convert file name to system encoding, if name can not be represented in
    current locale then use short file name under Windows.
@@ -282,16 +278,32 @@ end;
 function ExecCmdFork(sCmd, sParams, sStartPath:String; bShowCommandLinePriorToExecute, bTerm : Boolean; bKeepTerminalOpen: tTerminalEndindMode) : Boolean;
 {$IFDEF UNIX}
 var
+  Index: Integer;
+  sCommand : String;
   Args : TDynamicStringArray;
   bFlagKeepGoing: boolean = True;
 begin
-  result:=False;
-
-  if bTerm then
-    FormatTerminal(sCmd, sParams, bKeepTerminalOpen);
+  Result:= False;
 
   if bShowCommandLinePriorToExecute then
     bFlagKeepGoing:= ConfirmCommandLine(sCmd, sParams, sStartPath);
+
+  if bTerm then
+  begin
+    sCommand := ConcatenateStrWithSpace(sCmd, sParams);
+
+    if bKeepTerminalOpen = termStayOpen then
+    begin
+      sCmd := gRunInTermStayOpenCmd;
+      sParams := gRunInTermStayOpenParams;
+    end
+    else begin
+      sCmd := gRunInTermCloseCmd;
+      sParams := gRunInTermCloseParams;
+    end;
+
+    sCmd := ReplaceEnvVars(sCmd);
+  end;
 
   if bFlagKeepGoing then
   begin
@@ -301,6 +313,18 @@ begin
 
     sCmd := UTF8ToSys(sCmd);
     SplitCommandArgs(UTF8ToSys(sParams), Args);
+
+    if bTerm then
+    begin
+      for Index:= 0 to High(Args) do
+      begin
+        if Pos(CnstUserCommand, Args[Index]) > 0 then
+        begin
+          Args[Index] := StringReplace(Args[Index], CnstUserCommand, sCommand, []);
+          Break;
+        end;
+      end;
+    end;
 
     Result := ExecuteCommand(sCmd, Args, sStartPath);
 
@@ -323,31 +347,31 @@ var
   bFlagKeepGoing: boolean = True;
   ExecutionResult:HINST;
 begin
-  sStartPath:=RemoveQuotation(sStartPath);
+  sStartPath:= RemoveQuotation(sStartPath);
 
-  if sStartPath='' then
-    sStartPath:=mbGetCurrentDir;
+  if sStartPath = '' then
+    sStartPath:= mbGetCurrentDir;
 
   if not bTerm then
-    sCmd:= NormalizePathDelimiters(sCmd)
-
-  else // if bTerm then
-    begin
-      sCmd := ConcatenateStrWithSpace(sCmd,sParams);
-      if bKeepTerminalOpen = termStayOpen then
-        begin
-          sParams:=StringReplace(gRunInTermStayOpenParams, '{command}', QuoteFilenameIfNecessary(sCmd) , [rfIgnoreCase]);
-          sCmd := gRunInTermStayOpenCmd;
-        end
-        else
-        begin
-          sParams:=StringReplace(gRunInTermCloseParams, '{command}', QuoteFilenameIfNecessary(sCmd) , [rfIgnoreCase]);
-          sCmd := gRunInTermCloseCmd;
-        end;
-    end;
+    sCmd:= NormalizePathDelimiters(sCmd);
 
   if bShowCommandLinePriorToExecute then
     bFlagKeepGoing:= ConfirmCommandLine(sCmd, sParams, sStartPath);
+
+  if bTerm then
+  begin
+    sCmd := ConcatenateStrWithSpace(sCmd, sParams);
+
+    if bKeepTerminalOpen = termStayOpen then
+    begin
+      sParams:= StringReplace(gRunInTermStayOpenParams, '{command}', QuoteFilenameIfNecessary(sCmd) , [rfIgnoreCase]);
+      sCmd := gRunInTermStayOpenCmd;
+    end
+    else begin
+      sParams:= StringReplace(gRunInTermCloseParams, '{command}', QuoteFilenameIfNecessary(sCmd) , [rfIgnoreCase]);
+      sCmd := gRunInTermCloseCmd;
+    end;
+  end;
 
   if bFlagKeepGoing then
   begin
@@ -665,56 +689,6 @@ begin
   Process.Executable:= GetShell;
   Process.Parameters.Add(EXEC_CMD);
   Process.Parameters.Add(Command);
-end;
-
-procedure FormatTerminal(var sCmd: String; var sParams: String; bKeepTerminalOpen: tTerminalEndindMode);
-var
-  sConfigParam:string;
-begin
-{$IF DEFINED(UNIX)}
-  sParams := ConcatenateStrWithSpace(sCmd, sParams);
-
-  if bKeepTerminalOpen = termStayOpen then
-  begin
-    sCmd := gRunInTermStayOpenCmd;
-    sConfigParam := gRunInTermStayOpenParams;
-  end
-  else
-  begin
-    sCmd := gRunInTermCloseCmd;
-    sConfigParam := gRunInTermCloseParams;
-  end;
-
-  sCmd := ReplaceEnvVars(sCmd);
-
-  if Pos(CnstUserCommand, sConfigParam) <> 0 then
-    sParams := StringReplace(sConfigParam, CnstUserCommand, sParams , [rfIgnoreCase])
-  else
-    sParams := ConcatenateStrWithSpace(sConfigParam, sParams);
-
-{$ELSEIF DEFINED(MSWINDOWS)}
-//  if bKeepTerminalOpen then
-//    Result := Format('%s %s', [gRunInTermStayOpenCmd, QuoteDouble(Command)])
-//  else
-//    Result := Format('%s %s', [gRunInTermCloseCmd, QuoteDouble(Command)]);
-  sParams := ConcatenateStrWithSpace(sCmd, sParams);
-
-  if bKeepTerminalOpen = termStayOpen then
-  begin
-    sCmd := gRunInTermStayOpenCmd;
-    sConfigParam := gRunInTermStayOpenParams;
-  end
-  else
-  begin
-    sCmd := gRunInTermCloseCmd;
-    sConfigParam := gRunInTermCloseParams;
-  end;
-
-  if pos(CnstUserCommand,sConfigParam)<>0 then
-    sParams := StringReplace(sConfigParam, CnstUserCommand, sParams , [rfIgnoreCase])
-  else
-    sParams:=ConcatenateStrWithSpace(sConfigParam, sParams);
-{$ENDIF}
 end;
 
 function GetTempFolder: String;

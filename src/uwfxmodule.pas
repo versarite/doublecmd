@@ -62,6 +62,8 @@ type
 
   TWFXModule = class(TPluginWDX)
   private
+    procedure doWfxExecuteFileInMainThread(const objParam: TObject);
+  private
     FBackgroundFlags: Integer;
     FIconMutex: TRTLCriticalSection;
   public
@@ -140,6 +142,7 @@ type
     function WfxContentGetDefaultView(out DefaultView: TFileSourceFields): Boolean;
     function WfxExtractCustomIcon(var RemoteName: String; AIconSize: Integer; out TheIcon: TWfxIcon): Integer;
   private
+    procedure doLoadModule(const objParam: TObject);
     function LoadModule(const sName: String):Boolean; overload; {Load plugin}
     procedure UnloadModule; override;
   public
@@ -193,7 +196,7 @@ uses
   LazUTF8, FileUtil,
 
   //DC
-  uDCUtils, uLng, uGlobsPaths, uOSUtils, uWfxPluginUtil, DCOSUtils,
+  uThreadCoordinator, uDCUtils, uLng, uGlobsPaths, uOSUtils, uWfxPluginUtil, DCOSUtils,
   DCStrUtils, DCConvertEncoding, uComponentsSignature, uOSForms, uExtension;
 
 const
@@ -345,6 +348,28 @@ end;
 
 { TWFXModule }
 
+type
+  TMTExecuteFileParam = class
+    MainWin: HWND;
+    RemoteName: String;
+    Verb: String;
+    ret: Integer;
+  end;
+
+function TWFXModule.WfxExecuteFile(MainWin: HWND; var RemoteName: String; Verb: String): Integer;
+var
+  efParam: TMTExecuteFileParam;
+begin
+  efParam:= TMTExecuteFileParam.Create;
+  efParam.MainWin:= MainWin;
+  efParam.RemoteName:= RemoteName;
+  efParam.Verb:= Verb;
+  TMTCoordinator.ui(@self.doWfxExecuteFileInMainThread, efParam);
+  Result:= efParam.ret;
+  RemoteName:= efParam.RemoteName;
+  efParam.Free;
+end;
+
 function TWFXModule.WfxFindFirst(Path: String; var FindData: TWfxFindData): THandle;
 begin
   try
@@ -390,29 +415,30 @@ begin
     FsStatusInfo(PAnsiChar(CeUtf8ToSys(RemoteDir)), InfoStartEnd, InfoOperation);
 end;
 
-function TWFXModule.WfxExecuteFile(MainWin: HWND; var RemoteName: String; Verb: String): Integer;
+procedure TWFXModule.doWfxExecuteFileInMainThread(const objParam: TObject);
 var
+  param: TMTExecuteFileParam absolute objParam;
   pacRemoteName: PAnsiChar;
   pwcRemoteName: PWideChar;
 begin
-  Result:= WFX_NOTSUPPORTED;
-  MainWin:= GetWindowHandle(MainWin);
+  param.ret:= WFX_NOTSUPPORTED;
+  param.MainWin:= GetWindowHandle(param.MainWin);
   if Assigned(FsExecuteFileW) then
     begin
       pwcRemoteName:= GetMem(MAX_PATH * SizeOf(WideChar));
-      StrPCopyW(pwcRemoteName, CeUtf8ToUtf16(RemoteName));
-      Result:= FsExecuteFileW(MainWin, pwcRemoteName, PWideChar(CeUtf8ToUtf16(Verb)));
-      if Result = FS_EXEC_SYMLINK then
-          RemoteName:= UTF16ToUTF8(UnicodeString(pwcRemoteName));
+      StrPCopyW(pwcRemoteName, CeUtf8ToUtf16(param.RemoteName));
+      param.ret:= FsExecuteFileW(param.MainWin, pwcRemoteName, PWideChar(CeUtf8ToUtf16(param.Verb)));
+      if param.ret = FS_EXEC_SYMLINK then
+        param.RemoteName:= UTF16ToUTF8(UnicodeString(pwcRemoteName));
       FreeMem(pwcRemoteName);
     end
   else if Assigned(FsExecuteFile) then
     begin
       pacRemoteName:= GetMem(MAX_PATH);
-      StrPCopy(pacRemoteName, CeUtf8ToSys(RemoteName));
-      Result:= FsExecuteFile(MainWin, pacRemoteName, PAnsiChar(CeUtf8ToSys(Verb)));
-      if Result = FS_EXEC_SYMLINK then
-          RemoteName:= CeSysToUtf8(StrPas(pacRemoteName));
+      StrPCopy(pacRemoteName, CeUtf8ToSys(param.RemoteName));
+      param.ret:= FsExecuteFile(param.MainWin, pacRemoteName, PAnsiChar(CeUtf8ToSys(param.Verb)));
+      if param.ret = FS_EXEC_SYMLINK then
+        param.RemoteName:= CeSysToUtf8(StrPas(pacRemoteName));
       FreeMem(pacRemoteName);
     end;
 end;
@@ -673,17 +699,45 @@ begin
   DoneCriticalSection(FIconMutex);
 end;
 
+type
+  TLoadModuleParam = class
+    sName: String;
+    ret: Boolean;
+  end;
+
+// it’s quite strange — `LoadModule()` must be called from the Main Thread,
+// otherwise subsequent calls to `FsExtractCustomIconW` will cause a crash.
+// however, `dlopen`/`GetProcAddress()` that `LoadModule()` is based on
+// does not need to be called in the Main Thread.
+// moreover, when not loading on the Main Thread, it appears to be the only one
+// in WFX that fails to work correctly.
+// the cause has not been identified yet, we have to run on the Main Thread.
 function TWFXModule.LoadModule(const sName: String): Boolean;
 var
+  param: TLoadModuleParam;
+begin
+  param:= TLoadModuleParam.Create;
+  param.sName:= sName;
+  TMTCoordinator.ui(@self.doLoadModule, param);
+  Result:= param.ret;
+  param.Free;
+end;
+
+procedure TWFXModule.doLoadModule(const objParam: TObject);
+var
+  param: TLoadModuleParam absolute objParam;
   AHandle: TLibHandle;
 begin
   EnterCriticalSection(FMutex);
   try
-    if FModuleHandle <> NilHandle then Exit(True);
-    FModulePath:= mbExpandFileName(sName);
+    param.ret := True;
+    if FModuleHandle <> NilHandle then
+      Exit;
+    FModulePath:= mbExpandFileName(param.sName);
     AHandle := mbLoadLibrary(FModulePath);
-    Result := AHandle <> NilHandle;
-    if not Result then Exit;
+    param.ret := AHandle <> NilHandle;
+    if not param.ret then
+      Exit;
 
   { Mandatory }
     FsInit := TFsInit(GetProcAddress(AHandle,'FsInit'));
@@ -695,23 +749,24 @@ begin
     FsFindFirstW := TFsFindFirstW(GetProcAddress(AHandle,'FsFindFirstW'));
     FsFindNextW := TFsFindNextW(GetProcAddress(AHandle,'FsFindNextW'));
 
-    Result:= (FsInit <> nil) and (FsFindFirst <> nil) and (FsFindNext <> nil);
-    if (Result = False) then
+    param.ret:= (FsInit <> nil) and (FsFindFirst <> nil) and (FsFindNext <> nil);
+    if (param.ret = False) then
     begin
       FsInit:= nil;
       FsFindFirst:= nil;
       FsFindNext:= nil;
-      Result:= (FsInitW <> nil) and (FsFindFirstW <> nil) and (FsFindNextW <> nil);
+      param.ret:= (FsInitW <> nil) and (FsFindFirstW <> nil) and (FsFindNextW <> nil);
     end;
 
-    if (Result = False) or (FsFindClose = nil) then
+    if (param.ret = False) or (FsFindClose = nil) then
     begin
       FsInitW:= nil;
       FsFindFirstW:= nil;
       FsFindNextW:= nil;
       FsFindClose:= nil;
       FreeLibrary(AHandle);
-      Exit(False);
+      param.ret := False;
+      Exit;
     end;
 
   { Optional }
