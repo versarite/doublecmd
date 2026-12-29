@@ -17,6 +17,8 @@ uses
 type
   TThreadStringParamMethod = procedure (const param: String) of object;
   TThreadObjectParamMethod = procedure (const param: TObject) of object;
+  TThreadStringParamRegularMethod = procedure (const param: String);
+  TThreadObjectParamRegularMethod = procedure (const param: TObject);
 
 type
 
@@ -25,18 +27,29 @@ type
   TMTCoordinator = class
   private
     _stringMethod: TThreadStringParamMethod;
+    _stringRegularMethod: TThreadStringParamRegularMethod;
     _stringParam: String;
     _objectMethod: TThreadObjectParamMethod;
+    _objectRegularMethod: TThreadObjectParamRegularMethod;
     _objectParam: TObject;
   private
     procedure callStringParamMethodInMainThread;
+    procedure callStringParamRegularMethodInMainThread;
     procedure callObjectParamMethodInMainThread;
+    procedure callObjectParamRegularMethodInMainThread;
   public
     procedure runInMainThread( const method: TThreadStringParamMethod; const param: String );
+    procedure runInMainThread( const method: TThreadStringParamRegularMethod; const param: String );
     procedure runInMainThread( const method: TThreadObjectParamMethod; const param: TObject );
+    procedure runInMainThread( const method: TThreadObjectParamRegularMethod; const param: TObject );
+  public
+    class function isMainThread: Boolean; inline;
+    class function isBackgroundThread: Boolean; inline;
   public
     class procedure ui( const method: TThreadStringParamMethod; const param: String ); overload;
+    class procedure ui( const method: TThreadStringParamRegularMethod; const param: String ); overload;
     class procedure ui( const method: TThreadObjectParamMethod; const param: TObject ); overload;
+    class procedure ui( const method: TThreadObjectParamRegularMethod; const param: TObject ); overload;
     class procedure ui( const method: TThreadMethod ); overload;
   end;
 
@@ -120,9 +133,19 @@ begin
   _stringMethod( _stringParam );
 end;
 
+procedure TMTCoordinator.callStringParamRegularMethodInMainThread;
+begin
+  _stringRegularMethod( _stringParam );
+end;
+
 procedure TMTCoordinator.callObjectParamMethodInMainThread;
 begin
   _objectMethod( _objectParam );
+end;
+
+procedure TMTCoordinator.callObjectParamRegularMethodInMainThread;
+begin
+  _objectRegularMethod( _objectParam );
 end;
 
 procedure TMTCoordinator.runInMainThread(
@@ -135,12 +158,40 @@ begin
 end;
 
 procedure TMTCoordinator.runInMainThread(
+  const method: TThreadStringParamRegularMethod;
+  const param: String);
+begin
+  _stringRegularMethod:= method;
+  _stringParam:= param;
+  TThread.Synchronize( nil, @self.callStringParamRegularMethodInMainThread );
+end;
+
+procedure TMTCoordinator.runInMainThread(
   const method: TThreadObjectParamMethod;
   const param: TObject);
 begin
   _objectMethod:= method;
   _objectParam:= param;
   TThread.Synchronize( nil, @self.callObjectParamMethodInMainThread );
+end;
+
+procedure TMTCoordinator.runInMainThread(
+  const method: TThreadObjectParamRegularMethod;
+  const param: TObject);
+begin
+  _objectRegularMethod:= method;
+  _objectParam:= param;
+  TThread.Synchronize( nil, @self.callObjectParamRegularMethodInMainThread );
+end;
+
+class function TMTCoordinator.isMainThread: Boolean;
+begin
+  Result:= ( GetCurrentThreadID = MainThreadID );
+end;
+
+class function TMTCoordinator.isBackgroundThread: Boolean;
+begin
+  Result:= NOT isMainThread;
 end;
 
 class procedure TMTCoordinator.ui(const method: TThreadMethod);
@@ -160,7 +211,29 @@ begin
 end;
 
 class procedure TMTCoordinator.ui(
+  const method: TThreadStringParamRegularMethod;
+  const param: String);
+var
+  mtc: TMTCoordinator;
+begin
+  mtc:= TMTCoordinator.Create;
+  mtc.runInMainThread( method, param );
+  mtc.Free;
+end;
+
+class procedure TMTCoordinator.ui(
   const method: TThreadObjectParamMethod;
+  const param: TObject);
+var
+  mtc: TMTCoordinator;
+begin
+  mtc:= TMTCoordinator.Create;
+  mtc.runInMainThread( method, param );
+  mtc.Free;
+end;
+
+class procedure TMTCoordinator.ui(
+  const method: TThreadObjectParamRegularMethod;
   const param: TObject);
 var
   mtc: TMTCoordinator;
@@ -312,7 +385,7 @@ procedure TBGManager.background(const task: TBGTask);
       Exit( True );
     if task.forceCurrentThread then
       Exit( False );
-    Result:= GetCurrentThreadId = MainThreadID;
+    Result:= TMTCoordinator.isMainThread;
   end;
 
   procedure run;

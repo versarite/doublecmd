@@ -258,6 +258,31 @@ type
     property CompletedCalculations: Integer read FCompletedCalculations;
   end;
 
+  TUpdatePathAvailabilityParam = class
+    fs: IFileSource;
+    path: String;
+    available: Boolean;
+  end;
+
+  TUpdatePathAvailabilityMethod = procedure (const objParam: TObject) of object;
+
+  { TCheckPathAvailabilityWorker }
+
+  TCheckPathAvailabilityWorker = class(TFileViewWorker)
+  private
+    FFileSource: IFileSource;
+    FCallback: TUpdatePathAvailabilityMethod;
+    FPath: String;
+  protected
+    procedure Execute; override;
+  public
+    constructor Create(const AFileSource: IFileSource;
+                       const AThread: TThread;
+                       const ACallback: TUpdatePathAvailabilityMethod;
+                       const APath: String); reintroduce;
+  end;
+
+
 {$IFDEF timeFileView}
 var
   filelistTime,
@@ -271,7 +296,7 @@ uses
   {$IFDEF timeFileView} uDebug, {$ENDIF}
   LCLProc, Graphics, DCFileAttributes,
   uFileSourceOperationTypes, uOSUtils, DCStrUtils, uDCUtils, uExceptions, uDebug,
-  uGlobs, uPixMapManager, uFileSourceProperty,
+  uGlobs, uPixMapManager, uFileSourceProperty, uFileSourceUtil,
   uFileSourceCalcStatisticsOperation,
   uFileSourceOperationOptions;
 
@@ -1243,6 +1268,32 @@ begin
       Inc(Index);
     end;
   end;
+end;
+
+{ TCheckPathAvailabilityWorker }
+
+procedure TCheckPathAvailabilityWorker.Execute;
+var
+  param: TUpdatePathAvailabilityParam;
+begin
+  param:= TUpdatePathAvailabilityParam.Create;
+  param.fs:= FFileSource;
+  param.path:= FPath;
+  param.available:= FileOrDirExists(FFileSource, FPath);
+  FCallback(param);
+  param.Free;
+end;
+
+constructor TCheckPathAvailabilityWorker.Create(
+  const AFileSource: IFileSource;
+  const AThread: TThread;
+  const ACallback: TUpdatePathAvailabilityMethod;
+  const APath: String);
+begin
+  inherited Create(AThread);
+  FFileSource:= AFileSource;
+  FCallback:= ACallback;
+  FPath:= APath;
 end;
 
 end.
