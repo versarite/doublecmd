@@ -1380,7 +1380,7 @@ begin
     Path := F[3];
     if SameExe(ExcludeTrailingPathDelimiter(ExtractFilePath(Path)),
       ExcludeTrailingPathDelimiter(View.CurrentPath)) then
-      View.SetActiveFile(ExtractFileName(Path))
+      View.SetActiveFilename(ExtractFileName(Path))
     else if FileExists(Path) then
       View.ChangePathAndSetActiveFile(Path)
     else
