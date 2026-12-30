@@ -27,6 +27,9 @@ initialization
   // Workaround: https://github.com/doublecmd/doublecmd/issues/2290
   if (LowerCase(fpGetEnv(PAnsiChar('XDG_SESSION_TYPE'))) = 'wayland') then
   begin
+    // Remote control: run under XWayland, because Wayland does not let an
+    // already visible window move itself (window placement requests).
+    setenv('QT_QPA_PLATFORM', 'xcb', 0);
     AVersion:= StrPas(QtVersion).Split(['.']);
     if (Length(AVersion) > 1) then
     begin
